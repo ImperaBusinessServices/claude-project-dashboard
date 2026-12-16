@@ -5,12 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terminal Project Dashboard</title>
   <style>
+    /* Themes: one set of variable names, five sets of values.
+       Light (default) -> Slate (mid-light) -> Steel (mid-dark) -> Dark -> Blurple (the original navy-purple). */
+    :root, :root[data-theme="light"] {
+      --bg:#F4F1EC; --panel:#FFFFFF; --field:#FFFFFF; --panel-hi:#E4DED3;
+      --hdr-a:#FFFFFF; --hdr-b:#E9E3D8;
+      --ink:#1F2430; --ink-strong:#0E1118; --ink2:#363D4C; --muted:#5C6371; --muted2:#4A5160; --faint:#767D8B;
+      --track:#C9C3B8; --fg:24,28,40; --accent2:#6B3FD4;
+    }
+    :root[data-theme="slate"] {
+      --bg:#C9C5BD; --panel:#EEEBE6; --field:#F7F5F1; --panel-hi:#B3ADA5;
+      --hdr-a:#DAD6CE; --hdr-b:#B9B4AB;
+      --ink:#1C1E23; --ink-strong:#000000; --ink2:#2A2E36; --muted:#454A52; --muted2:#383D45; --faint:#555B63;
+      --track:#A39D94; --fg:28,30,35; --accent2:#5A2FC0;
+    }
+    :root[data-theme="steel"] {
+      --bg:#2A303A; --panel:#3C4552; --field:#262C35; --panel-hi:#4E5866;
+      --hdr-a:#3C4552; --hdr-b:#50596A;
+      --ink:#E8EDF4; --ink-strong:#FFFFFF; --ink2:#D0D7E2; --muted:#A5B0BF; --muted2:#B8C1CE; --faint:#8E9AAB;
+      --track:#56606E; --fg:255,255,255; --accent2:#C9AEFF;
+    }
+    :root[data-theme="dark"] {
+      --bg:#0C0E12; --panel:#161A20; --field:#0A0C10; --panel-hi:#242932;
+      --hdr-a:#161A20; --hdr-b:#202630;
+      --ink:#E6E9EF; --ink-strong:#FFFFFF; --ink2:#C8CED8; --muted:#8993A2; --muted2:#9AA3B0; --faint:#6A7380;
+      --track:#2E343D; --fg:255,255,255; --accent2:#B388FF;
+    }
+    :root[data-theme="classic"] {
+      --bg:#1a1a2e; --panel:#16213e; --field:#0f1729; --panel-hi:#0f3460;
+      --hdr-a:#16213e; --hdr-b:#0f3460;
+      --ink:#e0e0e0; --ink-strong:#fff; --ink2:#d4d4d4; --muted:#888; --muted2:#aaa; --faint:#666;
+      --track:#333; --fg:255,255,255; --accent2:#b388ff;
+    }
+    :root, :root[data-theme="light"], :root[data-theme="slate"] { color-scheme: light; }
+    :root[data-theme="steel"], :root[data-theme="dark"], :root[data-theme="classic"] { color-scheme: dark; }
+    input, select, textarea { background-color: var(--field); color: var(--ink-strong); }
+    select option, select optgroup { background-color: var(--panel); color: var(--ink); }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #1a1a2e;
-      color: #e0e0e0;
+      background: var(--bg);
+      color: var(--ink);
       height: 100vh;
       display: flex;
       flex-direction: column;
@@ -18,7 +55,7 @@
 
     /* Header */
     .header {
-      background: linear-gradient(135deg, #16213e, #0f3460);
+      background: linear-gradient(135deg, var(--hdr-a), var(--hdr-b));
       padding: 20px 30px;
       display: flex;
       align-items: center;
@@ -32,7 +69,7 @@
     .header h1 {
       font-size: 22px;
       font-weight: 600;
-      color: #fff;
+      color: var(--ink-strong);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -42,6 +79,7 @@
       width: 28px;
       height: 28px;
       background: #e94560;
+      color: #fff;
       border-radius: 6px;
       display: flex;
       align-items: center;
@@ -93,7 +131,7 @@
     .usage-widget-group:not(:has(.usage-widget.visible)) { display: none; }
     /* "$21.25" needs more room than a 2-digit percentage */
     .usage-row .usage-money {
-      color: rgba(255,255,255,0.7);
+      color: rgba(var(--fg),0.7);
       width: 44px;
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
@@ -105,7 +143,7 @@
       font-size: 10px;
     }
     .usage-row .usage-label {
-      color: rgba(255,255,255,0.55);
+      color: rgba(var(--fg),0.55);
       width: 44px;
       flex-shrink: 0;
       text-align: right;
@@ -115,7 +153,7 @@
     .usage-row .usage-bar {
       flex: 1;
       height: 6px;
-      background: rgba(255,255,255,0.12);
+      background: rgba(var(--fg),0.12);
       border-radius: 3px;
       position: relative;
     }
@@ -153,13 +191,13 @@
       box-shadow: 0 0 3px rgba(255,157,46,0.8);
     }
     .usage-row .usage-pct {
-      color: rgba(255,255,255,0.7);
+      color: rgba(var(--fg),0.7);
       width: 32px;
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
     }
     .usage-row .usage-reset {
-      color: rgba(255,255,255,0.4);
+      color: rgba(var(--fg),0.4);
       width: 58px;
       flex-shrink: 0;
       font-size: 9px;
@@ -195,32 +233,32 @@
     }
 
     .btn-ghost {
-      background: rgba(255,255,255,0.1);
-      color: #ccc;
-      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(var(--fg),0.1);
+      color: var(--ink2);
+      border: 1px solid rgba(var(--fg),0.15);
     }
 
-    .btn-ghost:hover { background: rgba(255,255,255,0.2); color: #fff; }
+    .btn-ghost:hover { background: rgba(var(--fg),0.2); color: var(--ink-strong); }
 
     .btn-status {
       background: rgba(179,136,255,0.18);
       color: #d4baff;
       border: 1px solid rgba(179,136,255,0.35);
     }
-    .btn-status:hover { background: rgba(179,136,255,0.32); color: #fff; }
+    .btn-status:hover { background: rgba(179,136,255,0.32); color: var(--ink-strong); }
     .btn-status.exists {
       background: rgba(74,222,128,0.18);
       color: #86efac;
       border-color: rgba(74,222,128,0.4);
     }
-    .btn-status.exists:hover { background: rgba(74,222,128,0.32); color: #fff; }
+    .btn-status.exists:hover { background: rgba(74,222,128,0.32); color: var(--ink-strong); }
 
     .btn-danger {
       background: rgba(248,113,113,0.16);
       color: #fca5a5;
       border: 1px solid rgba(248,113,113,0.4);
     }
-    .btn-danger:hover { background: rgba(248,113,113,0.32); color: #fff; }
+    .btn-danger:hover { background: rgba(248,113,113,0.32); color: var(--ink-strong); }
 
     .btn-small {
       padding: 5px 10px;
@@ -242,10 +280,10 @@
     .search-wrap input {
       width: 100%;
       padding: 7px 30px 7px 32px;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(var(--fg),0.15);
       border-radius: 6px;
-      background: #0f1729;
-      color: #fff;
+      background: var(--field);
+      color: var(--ink-strong);
       font-size: 13px;
       outline: none;
       font-family: inherit;
@@ -255,13 +293,13 @@
       border-color: #e94560;
       box-shadow: 0 0 0 2px rgba(233,69,96,0.15);
     }
-    .search-wrap input::placeholder { color: #555; }
+    .search-wrap input::placeholder { color: var(--faint); }
     .search-wrap .search-icon {
       position: absolute;
       left: 10px;
       top: 50%;
       transform: translateY(-50%);
-      color: #666;
+      color: var(--faint);
       font-size: 13px;
       pointer-events: none;
     }
@@ -272,7 +310,7 @@
       transform: translateY(-50%);
       background: transparent;
       border: none;
-      color: #888;
+      color: var(--muted);
       font-size: 16px;
       cursor: pointer;
       width: 22px;
@@ -283,7 +321,7 @@
       border-radius: 50%;
       padding: 0;
     }
-    .search-wrap .search-clear:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .search-wrap .search-clear:hover { background: rgba(var(--fg),0.1); color: var(--ink-strong); }
     .search-wrap.has-value .search-clear { display: flex; }
 
     /* Highlight matched tiles */
@@ -295,7 +333,7 @@
     /* Search match popover (subtle highlight inside summary tooltip) */
     mark.hl {
       background: rgba(233,69,96,0.4);
-      color: #fff;
+      color: var(--ink-strong);
       padding: 0 2px;
       border-radius: 2px;
     }
@@ -306,7 +344,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 30px;
-      background: #16213e;
+      background: var(--panel);
       flex-shrink: 0;
       gap: 10px;
       flex-wrap: wrap;
@@ -342,7 +380,7 @@
 
     .folder-count {
       font-size: 13px;
-      color: #888;
+      color: var(--muted);
     }
 
     .sort-group {
@@ -353,14 +391,14 @@
 
     .sort-group label {
       font-size: 12px;
-      color: #888;
+      color: var(--muted);
     }
 
     .sort-btn {
       padding: 4px 12px;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(var(--fg),0.15);
       background: transparent;
-      color: #aaa;
+      color: var(--muted2);
       border-radius: 4px;
       cursor: pointer;
       font-size: 12px;
@@ -374,8 +412,8 @@
     }
 
     .sort-btn:hover:not(.active) {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
+      background: rgba(var(--fg),0.1);
+      color: var(--ink-strong);
     }
 
     /* Folder Grid */
@@ -392,8 +430,8 @@
     }
 
     .folder-card {
-      background: #16213e;
-      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--panel);
+      border: 1px solid rgba(var(--fg),0.08);
       border-radius: 10px;
       padding: 18px;
       transition: all 0.2s;
@@ -402,7 +440,7 @@
 
     .folder-card:hover {
       border-color: #e94560;
-      background: #1a2744;
+      background: var(--panel);
       transform: translateY(-2px);
       box-shadow: 0 4px 20px rgba(233, 69, 96, 0.15);
     }
@@ -410,7 +448,7 @@
     .folder-name {
       font-size: 16px;
       font-weight: 600;
-      color: #fff;
+      color: var(--ink-strong);
       margin-bottom: 8px;
       display: flex;
       align-items: center;
@@ -424,7 +462,7 @@
 
     .folder-meta {
       font-size: 11px;
-      color: #666;
+      color: var(--faint);
       margin-bottom: 14px;
       line-height: 1.6;
     }
@@ -436,7 +474,7 @@
     .badge {
       display: inline-block;
       background: rgba(83, 52, 131, 0.5);
-      color: #b388ff;
+      color: var(--accent2);
       font-size: 10px;
       padding: 2px 8px;
       border-radius: 10px;
@@ -463,8 +501,8 @@
     .modal-overlay.active { display: flex; }
 
     .modal {
-      background: #16213e;
-      border: 1px solid rgba(255,255,255,0.15);
+      background: var(--panel);
+      border: 1px solid rgba(var(--fg),0.15);
       border-radius: 12px;
       padding: 28px;
       width: 400px;
@@ -474,16 +512,16 @@
     .modal h2 {
       font-size: 18px;
       margin-bottom: 16px;
-      color: #fff;
+      color: var(--ink-strong);
     }
 
     .modal input {
       width: 100%;
       padding: 10px 14px;
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid rgba(var(--fg),0.2);
       border-radius: 6px;
-      background: #1a1a2e;
-      color: #fff;
+      background: var(--bg);
+      color: var(--ink-strong);
       font-size: 14px;
       outline: none;
       margin-bottom: 6px;
@@ -630,22 +668,22 @@
     /* Scrollbar */
     .content::-webkit-scrollbar { width: 8px; }
     .content::-webkit-scrollbar-track { background: transparent; }
-    .content::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
-    .content::-webkit-scrollbar-thumb:hover { background: #555; }
+    .content::-webkit-scrollbar-thumb { background: var(--track); border-radius: 4px; }
+    .content::-webkit-scrollbar-thumb:hover { background: var(--faint); }
 
     /* Empty state */
     .empty-state {
       text-align: center;
       padding: 60px 20px;
-      color: #666;
+      color: var(--faint);
     }
 
-    .empty-state h3 { font-size: 18px; margin-bottom: 8px; color: #888; }
+    .empty-state h3 { font-size: 18px; margin-bottom: 8px; color: var(--muted); }
 
     /* View toggle */
     .view-toggle {
       display: flex;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(var(--fg),0.15);
       border-radius: 6px;
       overflow: hidden;
       margin-right: 10px;
@@ -655,22 +693,22 @@
       padding: 5px 14px;
       border: none;
       background: transparent;
-      color: #888;
+      color: var(--muted);
       font-size: 12px;
       cursor: pointer;
       transition: all 0.2s;
-      border-right: 1px solid rgba(255,255,255,0.1);
+      border-right: 1px solid rgba(var(--fg),0.1);
     }
 
     .view-btn:last-child { border-right: none; }
-    .view-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .view-btn:hover { color: var(--ink-strong); background: rgba(var(--fg),0.08); }
     .view-btn.active { background: #e94560; color: white; }
 
     /* Archive checkbox */
     .archive-check {
       width: 22px;
       height: 22px;
-      border: 2px solid rgba(255,255,255,0.2);
+      border: 2px solid rgba(var(--fg),0.2);
       border-radius: 4px;
       cursor: pointer;
       display: flex;
@@ -693,7 +731,7 @@
     .fav-check {
       width: 22px;
       height: 22px;
-      border: 2px solid rgba(255,255,255,0.2);
+      border: 2px solid rgba(var(--fg),0.2);
       border-radius: 4px;
       cursor: pointer;
       display: flex;
@@ -722,10 +760,10 @@
     }
 
     .subfolder-link {
-      color: #b388ff;
+      color: var(--accent2);
       cursor: default;
       position: relative;
-      border-bottom: 1px dotted #b388ff;
+      border-bottom: 1px dotted var(--accent2);
     }
 
     /* Summary badge — small icon on tile that reveals summary on hover */
@@ -747,13 +785,13 @@
     .summary-badge:hover { transform: scale(1.15); }
     .summary-badge.has {
       background: rgba(179,136,255,0.2);
-      color: #b388ff;
+      color: var(--accent2);
       border: 1px solid rgba(179,136,255,0.4);
     }
     .summary-badge.loading {
       background: transparent;
       border: 2px solid rgba(179,136,255,0.3);
-      border-top-color: #b388ff;
+      border-top-color: var(--accent2);
       animation: spin 0.8s linear infinite;
       color: transparent;
     }
@@ -771,13 +809,13 @@
       top: calc(100% + 6px);
       left: -8px;
       width: 240px;
-      background: #0f3460;
+      background: var(--panel-hi);
       border: 1px solid rgba(179,136,255,0.3);
       border-radius: 6px;
       padding: 8px 10px;
       font-size: 12px;
       font-weight: normal;
-      color: #ddd;
+      color: var(--ink2);
       line-height: 1.45;
       text-align: left;
       box-shadow: 0 6px 20px rgba(0,0,0,0.5);
@@ -790,14 +828,14 @@
       display: block;
       margin-top: 6px;
       font-size: 10px;
-      color: #888;
+      color: var(--muted);
     }
 
     /* Right-click context menu */
     .ctx-menu {
       position: fixed;
-      background: #16213e;
-      border: 1px solid rgba(255,255,255,0.15);
+      background: var(--panel);
+      border: 1px solid rgba(var(--fg),0.15);
       border-radius: 6px;
       padding: 4px 0;
       min-width: 180px;
@@ -809,13 +847,13 @@
     .ctx-item {
       padding: 8px 14px;
       font-size: 13px;
-      color: #ddd;
+      color: var(--ink2);
       cursor: pointer;
     }
-    .ctx-item:hover { background: rgba(233,69,96,0.2); color: #fff; }
+    .ctx-item:hover { background: rgba(233,69,96,0.2); color: var(--ink-strong); }
     .ctx-sep {
       height: 1px;
-      background: rgba(255,255,255,0.08);
+      background: rgba(var(--fg),0.08);
       margin: 4px 0;
     }
 
@@ -850,28 +888,28 @@
     .ai-dot-custom   { background: #6d4aa8; }
 
     /* Settings: prompt library */
-    .prompt-item { border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; margin-bottom: 6px; background: rgba(15,23,41,0.5); }
-    .prompt-item summary { cursor: pointer; padding: 8px 10px; font-size: 12px; color: #ddd; list-style: none; display: flex; align-items: center; gap: 8px; }
+    .prompt-item { border: 1px solid rgba(var(--fg),0.1); border-radius: 6px; margin-bottom: 6px; background: rgba(15,23,41,0.5); }
+    .prompt-item summary { cursor: pointer; padding: 8px 10px; font-size: 12px; color: var(--ink2); list-style: none; display: flex; align-items: center; gap: 8px; }
     .prompt-item summary::-webkit-details-marker { display: none; }
-    .prompt-item summary::before { content: '▸'; color: #b388ff; font-size: 10px; }
+    .prompt-item summary::before { content: '▸'; color: var(--accent2); font-size: 10px; }
     .prompt-item[open] summary::before { content: '▾'; }
-    .prompt-item .prompt-where { margin-left: auto; font-size: 10px; color: #b388ff; white-space: nowrap; }
-    .prompt-item .prompt-body { padding: 0 10px 10px; font-size: 11px; color: #aaa; line-height: 1.5; }
-    .prompt-item pre { white-space: pre-wrap; word-wrap: break-word; background: #0f1729; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 8px 10px; font-size: 11px; color: #ddd; max-height: 220px; overflow-y: auto; margin: 8px 0; font-family: Consolas, Menlo, monospace; }
+    .prompt-item .prompt-where { margin-left: auto; font-size: 10px; color: var(--accent2); white-space: nowrap; }
+    .prompt-item .prompt-body { padding: 0 10px 10px; font-size: 11px; color: var(--muted2); line-height: 1.5; }
+    .prompt-item pre { white-space: pre-wrap; word-wrap: break-word; background: var(--field); border: 1px solid rgba(var(--fg),0.12); border-radius: 6px; padding: 8px 10px; font-size: 11px; color: var(--ink2); max-height: 220px; overflow-y: auto; margin: 8px 0; font-family: Consolas, Menlo, monospace; }
     .prompt-item ol { margin: 6px 0 6px 18px; }
 
     /* Settings: which header meters to show */
-    .meter-toggles { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 12px; color: #ccc; }
+    .meter-toggles { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 12px; color: var(--ink2); }
     .meter-toggles label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
     .meter-toggles .ai-dot { margin-right: 0; }
 
     /* Settings: per-AI enable rows (v2.12) */
     .ai-toggle-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; }
-    .ai-row-name { flex: 1; font-size: 12px; color: #ddd; }
-    .ai-row-sub { color: #888; font-size: 11px; margin-left: 6px; }
+    .ai-row-name { flex: 1; font-size: 12px; color: var(--ink2); }
+    .ai-row-sub { color: var(--muted); font-size: 11px; margin-left: 6px; }
     .ai-badge {
       font-size: 10px; padding: 2px 7px; border-radius: 8px; white-space: nowrap;
-      background: rgba(255,255,255,0.06); color: #888;
+      background: rgba(var(--fg),0.06); color: var(--muted);
     }
     .ai-badge.ok   { background: rgba(22,163,74,0.15); color: #4ade80; }
     .ai-badge.warn { background: rgba(217,119,6,0.18); color: #fbbf24; }
@@ -880,37 +918,37 @@
     /* New Project modal: AI picker pills (v2.12) */
     .ai-pill {
       display: inline-flex; align-items: center; padding: 5px 11px;
-      border-radius: 14px; border: 1px solid rgba(255,255,255,0.15);
-      background: rgba(255,255,255,0.04); color: #ccc; font-size: 12px; cursor: pointer;
+      border-radius: 14px; border: 1px solid rgba(var(--fg),0.15);
+      background: rgba(var(--fg),0.04); color: var(--ink2); font-size: 12px; cursor: pointer;
     }
     .ai-pill:hover { border-color: rgba(179,136,255,0.5); }
-    .ai-pill.sel { border-color: #b388ff; background: rgba(179,136,255,0.15); color: #fff; }
+    .ai-pill.sel { border-color: var(--accent2); background: rgba(179,136,255,0.15); color: var(--ink-strong); }
 
     /* Summaries table modal */
     .summaries-table {
       width: 100%;
       max-height: 60vh;
       overflow-y: auto;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(var(--fg),0.1);
       border-radius: 6px;
-      background: #1a1a2e;
+      background: var(--bg);
     }
     .summaries-table::-webkit-scrollbar { width: 8px; }
     .summaries-table::-webkit-scrollbar-track { background: transparent; }
-    .summaries-table::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    .summaries-table::-webkit-scrollbar-thumb { background: var(--track); border-radius: 4px; }
     .sum-row {
       display: grid;
       grid-template-columns: 180px 1fr 24px;
       gap: 10px;
       align-items: center;
       padding: 8px 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(var(--fg),0.06);
     }
     .sum-row:last-child { border-bottom: none; }
     .sum-row.archived { opacity: 0.55; }
     .sum-row-name {
       font-size: 12px;
-      color: #ddd;
+      color: var(--ink2);
       font-weight: 500;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -919,8 +957,8 @@
     .sum-row-name .archived-tag {
       display: inline-block;
       font-size: 9px;
-      color: #888;
-      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      background: rgba(var(--fg),0.06);
       padding: 1px 5px;
       border-radius: 3px;
       margin-left: 4px;
@@ -929,16 +967,16 @@
     .sum-row input[type="text"] {
       width: 100%;
       padding: 6px 10px;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(var(--fg),0.15);
       border-radius: 4px;
-      background: #0f1729;
-      color: #fff;
+      background: var(--field);
+      color: var(--ink-strong);
       font-size: 12px;
       outline: none;
       font-family: inherit;
     }
     .sum-row input[type="text"]:focus { border-color: #e94560; }
-    .sum-row input[type="text"].dirty { border-color: #b388ff; }
+    .sum-row input[type="text"].dirty { border-color: var(--accent2); }
     .sum-row-clear {
       width: 22px;
       height: 22px;
@@ -947,7 +985,7 @@
       justify-content: center;
       border-radius: 50%;
       background: transparent;
-      color: #666;
+      color: var(--faint);
       border: none;
       cursor: pointer;
       font-size: 14px;
@@ -962,15 +1000,15 @@
       align-items: center;
       margin-bottom: 12px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(var(--fg),0.08);
     }
     .summaries-toolbar input[type="text"] {
       flex: 1;
       padding: 7px 12px;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(var(--fg),0.15);
       border-radius: 4px;
-      background: #0f1729;
-      color: #fff;
+      background: var(--field);
+      color: var(--ink-strong);
       font-size: 12px;
       outline: none;
       font-family: inherit;
@@ -978,17 +1016,17 @@
     .summaries-toolbar input[type="text"]:focus { border-color: #e94560; }
     .summaries-toolbar .toolbar-info {
       font-size: 11px;
-      color: #888;
+      color: var(--muted);
     }
 
     /* Textarea inside modal */
     .modal textarea {
       width: 100%;
       padding: 10px 14px;
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid rgba(var(--fg),0.2);
       border-radius: 6px;
-      background: #1a1a2e;
-      color: #fff;
+      background: var(--bg);
+      color: var(--ink-strong);
       font-size: 13px;
       outline: none;
       margin-bottom: 6px;
@@ -1003,12 +1041,12 @@
       position: absolute;
       bottom: 120%;
       left: 0;
-      background: #0f3460;
-      border: 1px solid rgba(255,255,255,0.2);
+      background: var(--panel-hi);
+      border: 1px solid rgba(var(--fg),0.2);
       border-radius: 6px;
       padding: 8px 12px;
       font-size: 11px;
-      color: #ccc;
+      color: var(--ink2);
       white-space: pre;
       z-index: 10;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
@@ -1033,6 +1071,7 @@
       <div class="usage-widget ai-codex" id="codexUsageWidget" title="Your Codex plan usage."></div>
     </div>
     <div class="header-actions">
+      <button class="btn btn-ghost" id="themeBtn" onclick="cycleTheme()" title="Change the colour theme"></button>
       <button class="btn btn-ghost" onclick="showAbout()">Settings</button>
       <button class="btn btn-ghost" onclick="openGlobalClaudeMd()" title="Opens your global CLAUDE.md — personal preferences and rules that apply to ALL projects.">Global CLAUDE.md</button>
       <button class="btn btn-primary" onclick="showCreateModal()">+ New Project</button>
@@ -1054,7 +1093,7 @@
         <button class="view-btn" id="view-all" onclick="setView('all')">All</button>
       </div>
       <span class="folder-count" id="folderCount">0 projects</span>
-      <span class="folder-count" id="rootPath" style="margin-left: 8px; color: #555;"></span>
+      <span class="folder-count" id="rootPath" style="margin-left: 8px; color: var(--faint);"></span>
       <button class="btn btn-ghost btn-small" onclick="refreshFolders()">Refresh</button>
     </div>
     <div class="sort-group">
@@ -1075,7 +1114,7 @@
   <div class="modal-overlay" id="aboutModal">
     <div class="modal" style="width: 640px; max-width: 92%; max-height: 90vh; overflow-y: auto;">
       <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
-        <h2 style="margin: 0;">Settings <span style="font-size: 12px; color: #888; font-weight: normal;">v2.17.1</span></h2>
+        <h2 style="margin: 0;">Settings <span style="font-size: 12px; color: var(--muted); font-weight: normal;">v2.17.1</span></h2>
         <button class="btn btn-ghost btn-small" onclick="checkForUpdatesClick()" style="font-size: 11px; padding: 3px 9px;">Check for updates</button>
         <a class="btn btn-ghost btn-small" href="https://github.com/ImperaBusinessServices/claude-project-dashboard" target="_blank" rel="noopener" style="font-size: 11px; padding: 3px 9px; text-decoration: none;">View on GitHub</a>
       </div>
@@ -1134,7 +1173,7 @@
         <div id="spTooltip"></div>
       </div>
 
-      <div style="font-size: 13px; line-height: 1.8; color: #bbb;">
+      <div style="font-size: 13px; line-height: 1.8; color: var(--ink2);">
         <p style="margin-bottom: 14px;">A simple app to manage your AI terminal project folders.</p>
 
         <h3 style="color: #e94560; font-size: 14px; margin-bottom: 6px;">New in v2.17.1:</h3>
@@ -1147,7 +1186,7 @@
           <li><strong>Fixed: "Custom command…" did nothing.</strong> Picking it from the ▾ menu now opens a box where you type the command.</li>
         </ul>
 
-        <details style="margin-bottom: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 8px 12px;">
+        <details style="margin-bottom: 14px; background: rgba(var(--fg),0.03); border: 1px solid rgba(var(--fg),0.08); border-radius: 6px; padding: 8px 12px;">
           <summary style="cursor: pointer; color: #e94560; font-size: 13px; font-weight: 600; user-select: none;">Older updates</summary>
           <div style="margin-top: 10px;">
             <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.17.0:</h3>
@@ -1283,25 +1322,25 @@
             <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.1.x (May 2026):</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>Check for updates button</strong> (v2.1.0) — initial version polled a hosted version file. Replaced by the full auto-install flow in v2.2.0.</li>
-              <li><strong>Smarter right-click menu</strong> (v2.1.0) — right-click the <span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:rgba(179,136,255,0.2);color:#b388ff;border:1px solid rgba(179,136,255,0.4);font-size:9px;font-weight:700;vertical-align:middle;">i</span> badge for summary options; the <strong>📊 Status</strong> button for status options; elsewhere on a card for everything.</li>
+              <li><strong>Smarter right-click menu</strong> (v2.1.0) — right-click the <span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:rgba(179,136,255,0.2);color:var(--accent2);border:1px solid rgba(179,136,255,0.4);font-size:9px;font-weight:700;vertical-align:middle;">i</span> badge for summary options; the <strong>📊 Status</strong> button for status options; elsewhere on a card for everything.</li>
             </ul>
 
             <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.0.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
-              <li><strong>📊 Status button on every project tile</strong> — click it to open a pretty status report for the project. The report shows the objective, what's been done so far, what's next (with checkboxes you can tick off), and a notepad area for free-form notes. Reports are built from the project's <code style="color:#b388ff;">brain/</code> folder, so they stay in sync with what Claude knows about the project.</li>
+              <li><strong>📊 Status button on every project tile</strong> — click it to open a pretty status report for the project. The report shows the objective, what's been done so far, what's next (with checkboxes you can tick off), and a notepad area for free-form notes. Reports are built from the project's <code style="color:var(--accent2);">brain/</code> folder, so they stay in sync with what Claude knows about the project.</li>
               <li><strong>Right-click the Status button</strong> for more options: Refresh (rebuild from latest brain/ files) and Delete.</li>
               <li><strong>Customize the look</strong> using the "Edit Status Report Template" button below — power users can tweak the HTML template that controls how reports are rendered.</li>
             </ul>
 
             <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v1.4.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
-              <li><strong>Auto-create a <code style="color:#b388ff;">brain/</code> folder for new projects</strong> — when you click <strong>+ New Project</strong>, the app now sets up a small <strong>brain/</strong> folder inside it. That's where Claude keeps notes about what you're working on, so when you come back later you can just say <em>"where were we?"</em> and Claude picks up where you left off. Toggle this on/off below.</li>
+              <li><strong>Auto-create a <code style="color:var(--accent2);">brain/</code> folder for new projects</strong> — when you click <strong>+ New Project</strong>, the app now sets up a small <strong>brain/</strong> folder inside it. That's where Claude keeps notes about what you're working on, so when you come back later you can just say <em>"where were we?"</em> and Claude picks up where you left off. Toggle this on/off below.</li>
             </ul>
 
             <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v1.3.6:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
-              <li><strong>Search</strong> — type in the search box at the top to find projects by name OR by what's in their summary. E.g. typing <em>eighteeneightdallas.com</em> jumps to the project whose summary mentions that domain. Press <strong>Enter</strong> if there's only one match — it'll launch Claude Code in that project. <kbd style="background:#0f1729;border:1px solid #444;border-radius:3px;padding:1px 5px;font-size:11px;">Ctrl+F</kbd> or <kbd style="background:#0f1729;border:1px solid #444;border-radius:3px;padding:1px 5px;font-size:11px;">/</kbd> focuses the box. Search ignores Active/Archived view so you find everything.</li>
-              <li><strong>Project summaries</strong> — Each tile shows a <span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(179,136,255,0.2);color:#b388ff;border:1px solid rgba(179,136,255,0.4);font-size:10px;font-weight:700;">i</span> badge once a summary exists — hover it to read.</li>
+              <li><strong>Search</strong> — type in the search box at the top to find projects by name OR by what's in their summary. E.g. typing <em>eighteeneightdallas.com</em> jumps to the project whose summary mentions that domain. Press <strong>Enter</strong> if there's only one match — it'll launch Claude Code in that project. <kbd style="background:var(--field);border:1px solid #444;border-radius:3px;padding:1px 5px;font-size:11px;">Ctrl+F</kbd> or <kbd style="background:var(--field);border:1px solid #444;border-radius:3px;padding:1px 5px;font-size:11px;">/</kbd> focuses the box. Search ignores Active/Archived view so you find everything.</li>
+              <li><strong>Project summaries</strong> — Each tile shows a <span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(179,136,255,0.2);color:var(--accent2);border:1px solid rgba(179,136,255,0.4);font-size:10px;font-weight:700;">i</span> badge once a summary exists — hover it to read.</li>
               <li><strong>Edit Summaries</strong> button opens a table where you type one-liners for every project at once. The <strong>Auto-fill empty</strong> button there pulls descriptions from each project's CLAUDE.md, README, package.json, or last Claude session title.</li>
             </ul>
           </div>
@@ -1328,8 +1367,8 @@
       <div style="margin-top: 14px; padding: 14px 14px; background: rgba(83,52,131,0.25); border: 1px solid rgba(179,136,255,0.2); border-radius: 8px;">
           <div style="display: flex; align-items: center; justify-content: space-between;">
             <div style="flex: 1; padding-right: 14px;">
-              <strong style="color: #b388ff; font-size: 13px;">Project summaries</strong>
-              <div style="font-size: 11px; color: #999; margin-top: 2px; line-height: 1.5;">Type a one-line description for each project. Hover the <span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:rgba(179,136,255,0.2);color:#b388ff;border:1px solid rgba(179,136,255,0.4);font-size:9px;font-weight:700;vertical-align:middle;">i</span> badge on a tile to read it. You can also right-click any tile to edit just that one (or have Claude try to auto-generate).</div>
+              <strong style="color: var(--accent2); font-size: 13px;">Project summaries</strong>
+              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px; line-height: 1.5;">Type a one-line description for each project. Hover the <span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:rgba(179,136,255,0.2);color:var(--accent2);border:1px solid rgba(179,136,255,0.4);font-size:9px;font-weight:700;vertical-align:middle;">i</span> badge on a tile to read it. You can also right-click any tile to edit just that one (or have Claude try to auto-generate).</div>
             </div>
             <button class="btn btn-secondary btn-small" onclick="hideAbout(); showSummariesTable();" style="flex-shrink:0;">Edit Summaries</button>
           </div>
@@ -1338,11 +1377,11 @@
       <div style="margin-top: 14px; padding: 14px 14px; background: rgba(83,52,131,0.25); border: 1px solid rgba(179,136,255,0.2); border-radius: 8px;">
           <div style="display: flex; align-items: center; justify-content: space-between;">
             <div style="flex: 1; padding-right: 14px;">
-              <strong style="color: #b388ff; font-size: 13px;">Which AI runs when you click Launch</strong>
-              <div style="font-size: 11px; color: #999; margin-top: 2px; line-height: 1.5;">The default for every project. Each tile's little <b>▾</b> next to Launch can pick a different AI for just that project — it launches right away and the tile remembers. Any AI other than Claude must already be installed on your computer.</div>
+              <strong style="color: var(--accent2); font-size: 13px;">Which AI runs when you click Launch</strong>
+              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px; line-height: 1.5;">The default for every project. Each tile's little <b>▾</b> next to Launch can pick a different AI for just that project — it launches right away and the tile remembers. Any AI other than Claude must already be installed on your computer.</div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;">
-              <select id="launchCmdSelect" onchange="changeLaunchCmd(this.value)" style="background: #0f1729; color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none; cursor: pointer;">
+              <select id="launchCmdSelect" onchange="changeLaunchCmd(this.value)" style="background: var(--field); color: var(--ink-strong); border: 1px solid rgba(var(--fg),0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none; cursor: pointer;">
                 <option value="claude">Claude Code (default)</option>
                 <option value="bedrock">Claude on AWS Bedrock (work)</option>
                 <option value="codex">Codex CLI (OpenAI)</option>
@@ -1351,27 +1390,27 @@
                 <option value="localai">Local AI (Ollama)</option>
                 <option value="custom">Custom command…</option>
               </select>
-              <input id="launchCmdCustom" type="text" placeholder="e.g. aider" onchange="changeLaunchCmdCustom(this.value)" style="display:none; background: #0f1729; color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none;">
+              <input id="launchCmdCustom" type="text" placeholder="e.g. aider" onchange="changeLaunchCmdCustom(this.value)" style="display:none; background: var(--field); color: var(--ink-strong); border: 1px solid rgba(var(--fg),0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none;">
             </div>
           </div>
           <!-- Per-AI enable toggles (v2.12): the menus only offer what you switch on -->
-          <div id="aiTogglesWrap" style="margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
-            <div style="font-size: 11px; color: #999; margin-bottom: 4px; line-height: 1.5;">Which other AIs show up in the Launch menus. Claude Code is always available. Switching one on just adds it to the menus — the badge shows whether it's actually installed on this computer.</div>
+          <div id="aiTogglesWrap" style="margin-top: 12px; border-top: 1px solid rgba(var(--fg),0.08); padding-top: 10px;">
+            <div style="font-size: 11px; color: var(--muted2); margin-bottom: 4px; line-height: 1.5;">Which other AIs show up in the Launch menus. Claude Code is always available. Switching one on just adds it to the menus — the badge shows whether it's actually installed on this computer.</div>
             <div class="ai-toggle-row">
               <span class="ai-dot ai-dot-bedrock"></span>
               <span class="ai-row-name">Claude on AWS Bedrock <span class="ai-row-sub">same Claude Code, billed to a company AWS account</span></span>
               <span class="ai-badge" id="aiBadge-bedrock">…</span>
               <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; flex-shrink: 0;">
                 <input type="checkbox" id="aiToggle-bedrock" onchange="toggleAiEnabled('bedrock', this.checked)" style="opacity:0; width:0; height:0;">
-                <span id="aiSlider-bedrock" style="position:absolute; top:0; left:0; right:0; bottom:0; background:#333; border-radius:12px; transition:0.3s;"></span>
-                <span id="aiKnob-bedrock" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:#888; border-radius:50%; transition:0.3s;"></span>
+                <span id="aiSlider-bedrock" style="position:absolute; top:0; left:0; right:0; bottom:0; background:var(--track); border-radius:12px; transition:0.3s;"></span>
+                <span id="aiKnob-bedrock" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:var(--muted); border-radius:50%; transition:0.3s;"></span>
               </label>
             </div>
             <div class="ai-row-note" id="aiRowNote-bedrock"></div>
             <div id="bedrockCmdWrap" style="display:none; margin: 4px 0 4px 16px;">
-              <input id="bedrockCmdInput" type="text" onchange="changeBedrockCommand(this.value)" placeholder="e.g. claude-bedrock" style="width: 100%; box-sizing: border-box; background: #0f1729; color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none;">
-              <div id="bedrockHint" style="font-size: 11px; color: #888; margin-top: 4px; line-height: 1.5;"></div>
-              <div style="font-size: 11px; color: #888; margin-top: 6px; line-height: 1.5;">🏢 <strong style="color:#ff9900;">Company account.</strong> This runs the same Claude Code, connected to your employer's AWS Bedrock, so messages are billed to them and not to your personal plan. It needs a one-off setup on this computer first, which creates a command to start it — type that command’s name above. Your IT or AWS admin has the setup steps. Your personal <strong>Launch&nbsp;Claude</strong> is untouched.</div>
+              <input id="bedrockCmdInput" type="text" onchange="changeBedrockCommand(this.value)" placeholder="e.g. claude-bedrock" style="width: 100%; box-sizing: border-box; background: var(--field); color: var(--ink-strong); border: 1px solid rgba(var(--fg),0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none;">
+              <div id="bedrockHint" style="font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5;"></div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5;">🏢 <strong style="color:#ff9900;">Company account.</strong> This runs the same Claude Code, connected to your employer's AWS Bedrock, so messages are billed to them and not to your personal plan. It needs a one-off setup on this computer first, which creates a command to start it — type that command’s name above. Your IT or AWS admin has the setup steps. Your personal <strong>Launch&nbsp;Claude</strong> is untouched.</div>
             </div>
             <div class="ai-toggle-row">
               <span class="ai-dot ai-dot-codex"></span>
@@ -1379,8 +1418,8 @@
               <span class="ai-badge" id="aiBadge-codex">…</span>
               <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; flex-shrink: 0;">
                 <input type="checkbox" id="aiToggle-codex" onchange="toggleAiEnabled('codex', this.checked)" style="opacity:0; width:0; height:0;">
-                <span id="aiSlider-codex" style="position:absolute; top:0; left:0; right:0; bottom:0; background:#333; border-radius:12px; transition:0.3s;"></span>
-                <span id="aiKnob-codex" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:#888; border-radius:50%; transition:0.3s;"></span>
+                <span id="aiSlider-codex" style="position:absolute; top:0; left:0; right:0; bottom:0; background:var(--track); border-radius:12px; transition:0.3s;"></span>
+                <span id="aiKnob-codex" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:var(--muted); border-radius:50%; transition:0.3s;"></span>
               </label>
             </div>
             <div class="ai-row-note" id="aiRowNote-codex"></div>
@@ -1390,8 +1429,8 @@
               <span class="ai-badge" id="aiBadge-opencode">…</span>
               <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; flex-shrink: 0;">
                 <input type="checkbox" id="aiToggle-opencode" onchange="toggleAiEnabled('opencode', this.checked)" style="opacity:0; width:0; height:0;">
-                <span id="aiSlider-opencode" style="position:absolute; top:0; left:0; right:0; bottom:0; background:#333; border-radius:12px; transition:0.3s;"></span>
-                <span id="aiKnob-opencode" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:#888; border-radius:50%; transition:0.3s;"></span>
+                <span id="aiSlider-opencode" style="position:absolute; top:0; left:0; right:0; bottom:0; background:var(--track); border-radius:12px; transition:0.3s;"></span>
+                <span id="aiKnob-opencode" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:var(--muted); border-radius:50%; transition:0.3s;"></span>
               </label>
             </div>
             <div class="ai-row-note" id="aiRowNote-opencode"></div>
@@ -1401,8 +1440,8 @@
               <span class="ai-badge" id="aiBadge-kimi">…</span>
               <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; flex-shrink: 0;">
                 <input type="checkbox" id="aiToggle-kimi" onchange="toggleAiEnabled('kimi', this.checked)" style="opacity:0; width:0; height:0;">
-                <span id="aiSlider-kimi" style="position:absolute; top:0; left:0; right:0; bottom:0; background:#333; border-radius:12px; transition:0.3s;"></span>
-                <span id="aiKnob-kimi" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:#888; border-radius:50%; transition:0.3s;"></span>
+                <span id="aiSlider-kimi" style="position:absolute; top:0; left:0; right:0; bottom:0; background:var(--track); border-radius:12px; transition:0.3s;"></span>
+                <span id="aiKnob-kimi" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:var(--muted); border-radius:50%; transition:0.3s;"></span>
               </label>
             </div>
             <div class="ai-row-note" id="aiRowNote-kimi"></div>
@@ -1412,39 +1451,39 @@
               <span class="ai-badge" id="aiBadge-localai">…</span>
               <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; flex-shrink: 0;">
                 <input type="checkbox" id="aiToggle-localai" onchange="toggleAiEnabled('localai', this.checked)" style="opacity:0; width:0; height:0;">
-                <span id="aiSlider-localai" style="position:absolute; top:0; left:0; right:0; bottom:0; background:#333; border-radius:12px; transition:0.3s;"></span>
-                <span id="aiKnob-localai" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:#888; border-radius:50%; transition:0.3s;"></span>
+                <span id="aiSlider-localai" style="position:absolute; top:0; left:0; right:0; bottom:0; background:var(--track); border-radius:12px; transition:0.3s;"></span>
+                <span id="aiKnob-localai" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:var(--muted); border-radius:50%; transition:0.3s;"></span>
               </label>
             </div>
             <div class="ai-row-note" id="aiRowNote-localai"></div>
             <div id="localAiCmdWrap" style="display:none; margin: 4px 0 4px 16px;">
-              <select id="localAiModelSel" onchange="changeLocalAiModel(this.value)" style="width: 100%; box-sizing: border-box; background: #0f1729; color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none; cursor: pointer;"></select>
-              <input id="localAiCmdInput" type="text" onchange="changeLocalAiCommand(this.value)" placeholder="e.g. opencode -m ollama/qwen3.5:9b" style="display:none; margin-top: 6px; width: 100%; box-sizing: border-box; background: #0f1729; color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none;">
-              <div id="localAiHint" style="font-size: 11px; color: #888; margin-top: 4px; line-height: 1.5;"></div>
-              <div style="font-size: 11px; color: #888; margin-top: 6px; line-height: 1.5;">🔒 <strong style="color:#d97706;">Stays local.</strong> Launch&nbsp;Local&nbsp;AI runs with only the models on this computer, so <code>/model</code> can't switch to a paid cloud one by accident. Launch&nbsp;OpenCode still offers everything.</div>
-              <div style="margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+              <select id="localAiModelSel" onchange="changeLocalAiModel(this.value)" style="width: 100%; box-sizing: border-box; background: var(--field); color: var(--ink-strong); border: 1px solid rgba(var(--fg),0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none; cursor: pointer;"></select>
+              <input id="localAiCmdInput" type="text" onchange="changeLocalAiCommand(this.value)" placeholder="e.g. opencode -m ollama/qwen3.5:9b" style="display:none; margin-top: 6px; width: 100%; box-sizing: border-box; background: var(--field); color: var(--ink-strong); border: 1px solid rgba(var(--fg),0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none;">
+              <div id="localAiHint" style="font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5;"></div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5;">🔒 <strong style="color:#d97706;">Stays local.</strong> Launch&nbsp;Local&nbsp;AI runs with only the models on this computer, so <code>/model</code> can't switch to a paid cloud one by accident. Launch&nbsp;OpenCode still offers everything.</div>
+              <div style="margin-top: 10px; border-top: 1px solid rgba(var(--fg),0.08); padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                 <div style="flex: 1;">
                   <strong style="color: #d97706; font-size: 12px;">Let local models think before answering</strong>
-                  <div style="font-size: 11px; color: #888; margin-top: 2px; line-height: 1.5;">Most local models write out a long private train of thought first. On a powerful graphics card that&rsquo;s worth having — answers to hard questions get better. On a modest computer it can turn a 2-second reply into a <strong>7-minute</strong> one, with nothing on screen while you wait. Off unless you know your machine can afford it.</div>
+                  <div style="font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.5;">Most local models write out a long private train of thought first. On a powerful graphics card that&rsquo;s worth having — answers to hard questions get better. On a modest computer it can turn a 2-second reply into a <strong>7-minute</strong> one, with nothing on screen while you wait. Off unless you know your machine can afford it.</div>
                 </div>
                 <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; flex-shrink: 0;">
                   <input type="checkbox" id="thinkToggle" onchange="toggleLocalAiThinking(this.checked)" style="opacity:0; width:0; height:0;">
-                  <span id="thinkSlider" style="position:absolute; top:0; left:0; right:0; bottom:0; background:#333; border-radius:12px; transition:0.3s;"></span>
-                  <span id="thinkKnob" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:#888; border-radius:50%; transition:0.3s;"></span>
+                  <span id="thinkSlider" style="position:absolute; top:0; left:0; right:0; bottom:0; background:var(--track); border-radius:12px; transition:0.3s;"></span>
+                  <span id="thinkKnob" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:var(--muted); border-radius:50%; transition:0.3s;"></span>
                 </label>
               </div>
             </div>
           </div>
           <!-- Colour terminal tabs by AI (v2.12.1) — Windows Terminal only -->
-          <div style="margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; display: flex; align-items: center; justify-content: space-between;">
+          <div style="margin-top: 12px; border-top: 1px solid rgba(var(--fg),0.08); padding-top: 10px; display: flex; align-items: center; justify-content: space-between;">
             <div style="flex: 1; padding-right: 14px;">
-              <strong style="color: #b388ff; font-size: 13px;">Colour terminal tabs by AI</strong>
-              <div style="font-size: 11px; color: #999; margin-top: 2px; line-height: 1.5;">Tints each terminal tab to match its Launch button — <span style="color:#ff9900;">Bedrock orange</span>, <span style="color:#2f6fe4;">Codex blue</span>, <span style="color:#16a34a;">OpenCode green</span>, <span style="color:#d97706;">Local AI amber</span>, <span style="color:#8b6bd1;">custom purple</span>. Your personal Claude tabs stay plain black, so a <em>coloured</em> tab always means it isn't running on your own plan. <span style="color:#888;">Windows Terminal only.</span></div>
+              <strong style="color: var(--accent2); font-size: 13px;">Colour terminal tabs by AI</strong>
+              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px; line-height: 1.5;">Tints each terminal tab to match its Launch button — <span style="color:#ff9900;">Bedrock orange</span>, <span style="color:#2f6fe4;">Codex blue</span>, <span style="color:#16a34a;">OpenCode green</span>, <span style="color:#d97706;">Local AI amber</span>, <span style="color:#8b6bd1;">custom purple</span>. Your personal Claude tabs stay plain black, so a <em>coloured</em> tab always means it isn't running on your own plan. <span style="color:var(--muted);">Windows Terminal only.</span></div>
             </div>
             <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; flex-shrink: 0;">
               <input type="checkbox" id="tabColorToggle" onchange="toggleTabColor(this.checked)" style="opacity:0; width:0; height:0;">
-              <span id="tabColorSlider" style="position:absolute; top:0; left:0; right:0; bottom:0; background:#333; border-radius:12px; transition:0.3s;"></span>
-              <span id="tabColorKnob" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:#888; border-radius:50%; transition:0.3s;"></span>
+              <span id="tabColorSlider" style="position:absolute; top:0; left:0; right:0; bottom:0; background:var(--track); border-radius:12px; transition:0.3s;"></span>
+              <span id="tabColorKnob" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:var(--muted); border-radius:50%; transition:0.3s;"></span>
             </label>
           </div>
         </div>
@@ -1452,10 +1491,10 @@
       <div style="margin-top: 14px; padding: 14px 14px; background: rgba(83,52,131,0.25); border: 1px solid rgba(179,136,255,0.2); border-radius: 8px;">
           <div style="display: flex; align-items: center; justify-content: space-between;">
             <div style="flex: 1; padding-right: 14px;">
-              <strong style="color: #b388ff; font-size: 13px;">Usage meters</strong>
-              <div style="font-size: 11px; color: #999; margin-top: 2px; line-height: 1.5;">The bars in the header showing how much of each AI plan you've used. Pick how often they update — or turn them all off.</div>
+              <strong style="color: var(--accent2); font-size: 13px;">Usage meters</strong>
+              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px; line-height: 1.5;">The bars in the header showing how much of each AI plan you've used. Pick how often they update — or turn them all off.</div>
             </div>
-            <select id="usageIntervalSelect" onchange="changeUsageInterval(this.value)" style="flex-shrink: 0; background: #0f1729; color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none; cursor: pointer;">
+            <select id="usageIntervalSelect" onchange="changeUsageInterval(this.value)" style="flex-shrink: 0; background: var(--field); color: var(--ink-strong); border: 1px solid rgba(var(--fg),0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none; cursor: pointer;">
               <option value="30">Every 30 seconds</option>
               <option value="60">Every minute</option>
               <option value="300">Every 5 minutes</option>
@@ -1468,32 +1507,32 @@
             <label><input type="checkbox" id="meterToggle-kimiCode" onchange="setMeterShown('kimiCode', this.checked)"><span class="ai-dot ai-dot-kimi"></span>Kimi Code (membership)</label>
             <label><input type="checkbox" id="meterToggle-kimi" onchange="setMeterShown('kimi', this.checked)"><span class="ai-dot ai-dot-opencode"></span>Kimi API balance</label>
           </div>
-          <div style="font-size: 11px; color: #888; margin-top: 6px; line-height: 1.5;">A meter only ever appears when that AI is signed in on this computer — so you won't see ones you don't use. Untick any you'd rather hide. The Kimi Code meter is live while Kimi Code is open; the rest of the time it shows the last reading, faded.</div>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5;">A meter only ever appears when that AI is signed in on this computer — so you won't see ones you don't use. Untick any you'd rather hide. The Kimi Code meter is live while Kimi Code is open; the rest of the time it shows the last reading, faded.</div>
         </div>
 
       <!-- Prompt library: ready-made prompts people paste into their AI to set things up -->
       <div style="margin-top: 14px; padding: 14px 14px; background: rgba(83,52,131,0.25); border: 1px solid rgba(179,136,255,0.2); border-radius: 8px;">
-          <strong style="color: #b388ff; font-size: 13px;">📚 Prompt library</strong>
-          <div style="font-size: 11px; color: #999; margin-top: 2px; line-height: 1.5;">Ready-made instructions you copy and paste into an AI, and it does the setup for you. Each one says where to paste it. New to all this? Start with the first one.</div>
+          <strong style="color: var(--accent2); font-size: 13px;">📚 Prompt library</strong>
+          <div style="font-size: 11px; color: var(--muted2); margin-top: 2px; line-height: 1.5;">Ready-made instructions you copy and paste into an AI, and it does the setup for you. Each one says where to paste it. New to all this? Start with the first one.</div>
           <div id="promptLibrary" style="margin-top: 10px;"></div>
         </div>
 
       <div style="margin-top: 14px; padding: 14px 14px; background: rgba(83,52,131,0.25); border: 1px solid rgba(179,136,255,0.2); border-radius: 8px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
             <div>
-              <strong style="color: #b388ff; font-size: 13px;">Show usage in the system tray</strong>
-              <div style="font-size: 11px; color: #999; margin-top: 2px;">Drops a little live meter next to your clock (the system tray). Click it for a usage popup.</div>
+              <strong style="color: var(--accent2); font-size: 13px;">Show usage in the system tray</strong>
+              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px;">Drops a little live meter next to your clock (the system tray). Click it for a usage popup.</div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; margin-left: 14px;">
               <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer;">
                 <input type="checkbox" id="trayToggle" onchange="toggleTray(this.checked)" style="opacity:0; width:0; height:0;">
-                <span id="traySlider" style="position:absolute; top:0; left:0; right:0; bottom:0; background:#333; border-radius:12px; transition:0.3s;"></span>
-                <span id="trayKnob" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:#888; border-radius:50%; transition:0.3s;"></span>
+                <span id="traySlider" style="position:absolute; top:0; left:0; right:0; bottom:0; background:var(--track); border-radius:12px; transition:0.3s;"></span>
+                <span id="trayKnob" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:var(--muted); border-radius:50%; transition:0.3s;"></span>
               </label>
             </div>
           </div>
-          <div style="font-size: 11px; color: #888; margin-top: 8px; line-height: 1.5;">
-            The tray icon packs both meters into one circle: the <strong style="color:#b388ff;">outer ring</strong> is your Session usage and the <strong style="color:#b388ff;">filled center</strong> is your Week — each turns amber then red on its own as it climbs.
+          <div style="font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5;">
+            The tray icon packs both meters into one circle: the <strong style="color:var(--accent2);">outer ring</strong> is your Session usage and the <strong style="color:var(--accent2);">filled center</strong> is your Week — each turns amber then red on its own as it climbs.
             With this on, closing the window <strong>keeps the app running in the tray</strong> (like a background meter) — quit fully by right-clicking the tray icon.
           </div>
         </div>
@@ -1501,8 +1540,8 @@
       <div style="margin-top: 14px; padding: 14px 14px; background: rgba(83,52,131,0.25); border: 1px solid rgba(179,136,255,0.2); border-radius: 8px;">
           <div style="display: flex; align-items: center; justify-content: space-between;">
             <div style="flex: 1; padding-right: 14px;">
-              <strong style="color: #b388ff; font-size: 13px;">Want a bigger meter right in your taskbar?</strong>
-              <div style="font-size: 11px; color: #999; margin-top: 2px; line-height: 1.5;">There's a free little app called <strong>Claude Code Usage Monitor</strong> that shows your Session &amp; Week usage as an always-on readout docked in your Windows taskbar. It runs alongside this app. The button downloads it straight away — just open <code style="color:#b388ff;">claude-code-usage-monitor.exe</code> from your Downloads when it finishes.</div>
+              <strong style="color: var(--accent2); font-size: 13px;">Want a bigger meter right in your taskbar?</strong>
+              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px; line-height: 1.5;">There's a free little app called <strong>Claude Code Usage Monitor</strong> that shows your Session &amp; Week usage as an always-on readout docked in your Windows taskbar. It runs alongside this app. The button downloads it straight away — just open <code style="color:var(--accent2);">claude-code-usage-monitor.exe</code> from your Downloads when it finishes.</div>
             </div>
             <button class="btn btn-secondary btn-small" onclick="window.api.openExternal('https://github.com/CodeZeno/Claude-Code-Usage-Monitor/releases/latest/download/claude-code-usage-monitor.exe')" style="flex-shrink:0;">Download (free)</button>
           </div>
@@ -1511,20 +1550,20 @@
       <div style="margin-top: 14px; padding: 14px 14px; background: rgba(83,52,131,0.25); border: 1px solid rgba(179,136,255,0.2); border-radius: 8px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
             <div>
-              <strong style="color: #b388ff; font-size: 13px;">Beep on prompt</strong>
-              <div style="font-size: 11px; color: #999; margin-top: 2px;">Play a sound whenever Claude is waiting for your input (like a yes/no confirmation).</div>
+              <strong style="color: var(--accent2); font-size: 13px;">Beep on prompt</strong>
+              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px;">Play a sound whenever Claude is waiting for your input (like a yes/no confirmation).</div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; margin-left: 14px;">
               <button class="btn btn-ghost" onclick="testBeep()" style="font-size: 11px; padding: 4px 10px;">Test</button>
               <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer;">
                 <input type="checkbox" id="beepToggle" onchange="toggleBeep(this.checked)" style="opacity:0; width:0; height:0;">
-                <span id="beepSlider" style="position:absolute; top:0; left:0; right:0; bottom:0; background:#333; border-radius:12px; transition:0.3s;"></span>
-                <span id="beepKnob" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:#888; border-radius:50%; transition:0.3s;"></span>
+                <span id="beepSlider" style="position:absolute; top:0; left:0; right:0; bottom:0; background:var(--track); border-radius:12px; transition:0.3s;"></span>
+                <span id="beepKnob" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:var(--muted); border-radius:50%; transition:0.3s;"></span>
               </label>
             </div>
           </div>
-          <div style="font-size: 11px; color: #888; margin-top: 8px; line-height: 1.5;">
-            Hit <strong style="color: #b388ff;">Test</strong> to make sure you can hear the beep. If you don't hear anything, check that your <strong>system volume</strong> is up.
+          <div style="font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5;">
+            Hit <strong style="color: var(--accent2);">Test</strong> to make sure you can hear the beep. If you don't hear anything, check that your <strong>system volume</strong> is up.
             The beep only triggers on longer tasks — quick replies won't beep. So if Claude is doing real work (running commands, writing code), you'll hear it when it's done.
           </div>
         </div>
@@ -1532,19 +1571,19 @@
       <div style="margin-top: 14px; padding: 14px 14px; background: rgba(83,52,131,0.25); border: 1px solid rgba(179,136,255,0.2); border-radius: 8px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
             <div>
-              <strong style="color: #b388ff; font-size: 13px;">Set up brain/ automatically</strong>
-              <div style="font-size: 11px; color: #999; margin-top: 2px;">Creates a <strong>brain/</strong> memory folder for you — both on <strong>+ New Project</strong> AND the first time you launch any project that doesn't have one yet — so Claude remembers your work across sessions. On by default.</div>
+              <strong style="color: var(--accent2); font-size: 13px;">Set up brain/ automatically</strong>
+              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px;">Creates a <strong>brain/</strong> memory folder for you — both on <strong>+ New Project</strong> AND the first time you launch any project that doesn't have one yet — so Claude remembers your work across sessions. On by default.</div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; margin-left: 14px;">
               <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer;">
                 <input type="checkbox" id="brainToggle" onchange="toggleCreateBrain(this.checked)" style="opacity:0; width:0; height:0;">
-                <span id="brainSlider" style="position:absolute; top:0; left:0; right:0; bottom:0; background:#333; border-radius:12px; transition:0.3s;"></span>
-                <span id="brainKnob" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:#888; border-radius:50%; transition:0.3s;"></span>
+                <span id="brainSlider" style="position:absolute; top:0; left:0; right:0; bottom:0; background:var(--track); border-radius:12px; transition:0.3s;"></span>
+                <span id="brainKnob" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:var(--muted); border-radius:50%; transition:0.3s;"></span>
               </label>
             </div>
           </div>
-          <div style="font-size: 11px; color: #888; margin-top: 8px; line-height: 1.5;">
-            The <strong style="color: #b388ff;">brain/</strong> folder holds four small notes Claude updates as you work — what's in flight, what's next, decisions, and a changelog.
+          <div style="font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5;">
+            The <strong style="color: var(--accent2);">brain/</strong> folder holds four small notes Claude updates as you work — what's in flight, what's next, decisions, and a changelog.
             When you come back to a project, just say <strong>"where were we?"</strong> and Claude reads them to pick up where you left off.
           </div>
         </div>
@@ -1552,19 +1591,19 @@
       <div style="margin-top: 14px; padding: 14px 14px; background: rgba(83,52,131,0.25); border: 1px solid rgba(179,136,255,0.2); border-radius: 8px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
             <div>
-              <strong style="color: #b388ff; font-size: 13px;">Memory protocol in global CLAUDE.md</strong>
-              <div style="font-size: 11px; color: #999; margin-top: 2px;">Adds a small section to your <strong>~/.claude/CLAUDE.md</strong> so Claude knows to read &amp; update the <strong>brain/</strong> files automatically. Set up for you on first launch — turn it off here if you'd rather not.</div>
+              <strong style="color: var(--accent2); font-size: 13px;">Memory protocol in global CLAUDE.md</strong>
+              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px;">Adds a small section to your <strong>~/.claude/CLAUDE.md</strong> so Claude knows to read &amp; update the <strong>brain/</strong> files automatically. Set up for you on first launch — turn it off here if you'd rather not.</div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; margin-left: 14px;">
               <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer;">
                 <input type="checkbox" id="memoryToggle" onchange="toggleMemoryProtocol(this.checked)" style="opacity:0; width:0; height:0;">
-                <span id="memorySlider" style="position:absolute; top:0; left:0; right:0; bottom:0; background:#333; border-radius:12px; transition:0.3s;"></span>
-                <span id="memoryKnob" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:#888; border-radius:50%; transition:0.3s;"></span>
+                <span id="memorySlider" style="position:absolute; top:0; left:0; right:0; bottom:0; background:var(--track); border-radius:12px; transition:0.3s;"></span>
+                <span id="memoryKnob" style="position:absolute; top:2px; left:2px; width:20px; height:20px; background:var(--muted); border-radius:50%; transition:0.3s;"></span>
               </label>
             </div>
           </div>
-          <div style="font-size: 11px; color: #888; margin-top: 8px; line-height: 1.5;">
-            Without this, the <strong style="color: #b388ff;">brain/</strong> folder is just inert files — Claude won't touch them unless told.
+          <div style="font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5;">
+            Without this, the <strong style="color: var(--accent2);">brain/</strong> folder is just inert files — Claude won't touch them unless told.
             Toggling off removes the section cleanly (it's wrapped in marker comments).
           </div>
         </div>
@@ -1572,8 +1611,8 @@
       <div style="margin-top: 14px; padding: 14px 14px; background: rgba(83,52,131,0.25); border: 1px solid rgba(179,136,255,0.2); border-radius: 8px;">
           <div style="display: flex; align-items: center; justify-content: space-between;">
             <div style="flex: 1; padding-right: 14px;">
-              <strong style="color: #b388ff; font-size: 13px;">Status report template</strong>
-              <div style="font-size: 11px; color: #999; margin-top: 2px; line-height: 1.5;">The HTML file that controls how every project's status report is laid out. Power users only — friends can leave this alone.</div>
+              <strong style="color: var(--accent2); font-size: 13px;">Status report template</strong>
+              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px; line-height: 1.5;">The HTML file that controls how every project's status report is laid out. Power users only — friends can leave this alone.</div>
             </div>
             <div style="display: flex; gap: 6px; flex-shrink: 0;">
               <button class="btn btn-ghost btn-small" onclick="resetStatusTemplate()" title="Replace your edits with the built-in default template">Reset</button>
@@ -1582,11 +1621,11 @@
           </div>
         </div>
 
-      <div style="margin-top: 10px; padding: 10px 12px; background: rgba(233,69,96,0.1); border-radius: 6px; font-size: 12px; color: #aaa; line-height: 1.6;">
+      <div style="margin-top: 10px; padding: 10px 12px; background: rgba(233,69,96,0.1); border-radius: 6px; font-size: 12px; color: var(--muted2); line-height: 1.6;">
           <strong style="color: #e94560;">Note:</strong> The app only knows about terminals it launched. If you opened a terminal separately, it won't know about that one. Tracking resets when you close the app. But for normal use it prevents duplicates.
         </div>
 
-      <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between;">
+      <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(var(--fg),0.1); display: flex; align-items: center; justify-content: space-between;">
         <button class="btn btn-secondary" onclick="changeFolder(); hideAbout();">Change Project Folder</button>
         <div style="display: flex; gap: 8px;">
           <button class="btn btn-ghost" onclick="hideAbout(); showShortcuts();">Shortcuts</button>
@@ -1594,8 +1633,8 @@
         </div>
       </div>
 
-      <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); text-align: center; font-size: 11px; color: #888;">
-        An <a href="https://imperabusinessservices.com" target="_blank" rel="noopener" style="color: #b388ff; text-decoration: none; font-weight: 600;">Impera Business Services</a> product
+      <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(var(--fg),0.08); text-align: center; font-size: 11px; color: var(--muted);">
+        An <a href="https://imperabusinessservices.com" target="_blank" rel="noopener" style="color: var(--accent2); text-decoration: none; font-weight: 600;">Impera Business Services</a> product
       </div>
     </div>
   </div>
@@ -1604,40 +1643,40 @@
   <div class="modal-overlay" id="shortcutsModal">
     <div class="modal" style="width: 540px;">
       <h2>Shortcuts</h2>
-      <div style="font-size: 13px; line-height: 1.8; color: #bbb;">
+      <div style="font-size: 13px; line-height: 1.8; color: var(--ink2);">
         <h3 style="color: #e94560; font-size: 13px; margin-bottom: 6px;">Inside the Dashboard</h3>
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="padding: 8px 12px; font-family: 'Consolas', 'Courier New', monospace; color: #b388ff; white-space: nowrap; font-size: 13px;">Ctrl+F &nbsp;or&nbsp; /</td>
-            <td style="padding: 8px 12px; color: #ccc;">Focus the search box.</td>
+          <tr style="border-bottom: 1px solid rgba(var(--fg),0.08);">
+            <td style="padding: 8px 12px; font-family: 'Consolas', 'Courier New', monospace; color: var(--accent2); white-space: nowrap; font-size: 13px;">Ctrl+F &nbsp;or&nbsp; /</td>
+            <td style="padding: 8px 12px; color: var(--ink2);">Focus the search box.</td>
           </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="padding: 8px 12px; font-family: 'Consolas', 'Courier New', monospace; color: #b388ff; white-space: nowrap; font-size: 13px;">Enter</td>
-            <td style="padding: 8px 12px; color: #ccc;">In the search box: if exactly one project matches, launch Claude Code in it.</td>
+          <tr style="border-bottom: 1px solid rgba(var(--fg),0.08);">
+            <td style="padding: 8px 12px; font-family: 'Consolas', 'Courier New', monospace; color: var(--accent2); white-space: nowrap; font-size: 13px;">Enter</td>
+            <td style="padding: 8px 12px; color: var(--ink2);">In the search box: if exactly one project matches, launch Claude Code in it.</td>
           </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="padding: 8px 12px; font-family: 'Consolas', 'Courier New', monospace; color: #b388ff; white-space: nowrap; font-size: 13px;">Esc</td>
-            <td style="padding: 8px 12px; color: #ccc;">Clear search / close any open dialog.</td>
+          <tr style="border-bottom: 1px solid rgba(var(--fg),0.08);">
+            <td style="padding: 8px 12px; font-family: 'Consolas', 'Courier New', monospace; color: var(--accent2); white-space: nowrap; font-size: 13px;">Esc</td>
+            <td style="padding: 8px 12px; color: var(--ink2);">Clear search / close any open dialog.</td>
           </tr>
           <tr>
-            <td style="padding: 8px 12px; color: #ccc;" colspan="2"><em style="color:#888;">Right-click any tile</em> → Edit / Regenerate / Clear summary.</td>
+            <td style="padding: 8px 12px; color: var(--ink2);" colspan="2"><em style="color:var(--muted);">Right-click any tile</em> → Edit / Regenerate / Clear summary.</td>
           </tr>
         </table>
 
         <h3 style="color: #e94560; font-size: 13px; margin-bottom: 6px;">Inside a Claude Code session</h3>
-        <p style="margin-bottom: 10px; color: #999; font-size: 12px;">Handy shortcuts you can use inside a Claude Code terminal session.</p>
+        <p style="margin-bottom: 10px; color: var(--muted2); font-size: 12px;">Handy shortcuts you can use inside a Claude Code terminal session.</p>
         <table style="width: 100%; border-collapse: collapse;">
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="padding: 8px 12px; font-family: 'Consolas', 'Courier New', monospace; color: #b388ff; white-space: nowrap; font-size: 13px;">/plugin</td>
-            <td style="padding: 8px 12px; color: #ccc;">Lists plugins you can add. Don't be scared.</td>
+          <tr style="border-bottom: 1px solid rgba(var(--fg),0.08);">
+            <td style="padding: 8px 12px; font-family: 'Consolas', 'Courier New', monospace; color: var(--accent2); white-space: nowrap; font-size: 13px;">/plugin</td>
+            <td style="padding: 8px 12px; color: var(--ink2);">Lists plugins you can add. Don't be scared.</td>
           </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="padding: 8px 12px; font-family: 'Consolas', 'Courier New', monospace; color: #b388ff; white-space: nowrap; font-size: 13px;">Shift+Tab</td>
-            <td style="padding: 8px 12px; color: #ccc;">Toggles on "Auto Yes" — Claude won't ask for permission on each step.</td>
+          <tr style="border-bottom: 1px solid rgba(var(--fg),0.08);">
+            <td style="padding: 8px 12px; font-family: 'Consolas', 'Courier New', monospace; color: var(--accent2); white-space: nowrap; font-size: 13px;">Shift+Tab</td>
+            <td style="padding: 8px 12px; color: var(--ink2);">Toggles on "Auto Yes" — Claude won't ask for permission on each step.</td>
           </tr>
         </table>
       </div>
-      <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: flex-end;">
+      <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(var(--fg),0.1); display: flex; justify-content: flex-end;">
         <button class="btn btn-ghost" onclick="hideShortcuts()">Close</button>
       </div>
     </div>
@@ -1662,8 +1701,8 @@
   <div class="modal-overlay" id="summariesModal">
     <div class="modal" style="width: 720px; max-width: 95%;">
       <h2>Project Summaries</h2>
-      <div style="font-size: 12px; color: #999; margin-bottom: 14px; line-height: 1.5;">
-        Type a short description for each project so you can tell them apart at a glance. Hover the <span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:rgba(179,136,255,0.2);color:#b388ff;border:1px solid rgba(179,136,255,0.4);font-size:9px;font-weight:700;vertical-align:middle;">i</span> badge on any tile to see what you wrote. Edits save when you click <strong>Save</strong>.
+      <div style="font-size: 12px; color: var(--muted2); margin-bottom: 14px; line-height: 1.5;">
+        Type a short description for each project so you can tell them apart at a glance. Hover the <span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:rgba(179,136,255,0.2);color:var(--accent2);border:1px solid rgba(179,136,255,0.4);font-size:9px;font-weight:700;vertical-align:middle;">i</span> badge on any tile to see what you wrote. Edits save when you click <strong>Save</strong>.
       </div>
       <div class="summaries-toolbar">
         <input type="text" id="summariesFilter" placeholder="Filter projects..." oninput="filterSummariesTable()">
@@ -1682,9 +1721,9 @@
   <div class="modal-overlay" id="editSummaryModal">
     <div class="modal" style="width: 460px;">
       <h2>Edit summary</h2>
-      <div style="font-size: 12px; color: #888; margin-bottom: 10px;" id="editSummaryProjectName"></div>
+      <div style="font-size: 12px; color: var(--muted); margin-bottom: 10px;" id="editSummaryProjectName"></div>
       <textarea id="editSummaryText" placeholder="One short sentence describing what this project is for..." maxlength="280"></textarea>
-      <div style="font-size: 11px; color: #666; margin-bottom: 10px;">Manual edits won't be overwritten by "Generate Summaries". Right-click &rarr; Regenerate to replace it.</div>
+      <div style="font-size: 11px; color: var(--faint); margin-bottom: 10px;">Manual edits won't be overwritten by "Generate Summaries". Right-click &rarr; Regenerate to replace it.</div>
       <div class="modal-buttons">
         <button class="btn btn-ghost" onclick="hideEditSummary()">Cancel</button>
         <button class="btn btn-primary" onclick="saveEditedSummary()">Save</button>
@@ -1696,7 +1735,7 @@
   <div class="modal-overlay" id="customCmdModal">
     <div class="modal" style="width: 460px;">
       <h2>Custom command</h2>
-      <div style="font-size: 12px; color: #888; margin-bottom: 10px;">Type the command to run in the terminal for this project (e.g. <code>aider</code>). The Launch button will remember it.</div>
+      <div style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">Type the command to run in the terminal for this project (e.g. <code>aider</code>). The Launch button will remember it.</div>
       <input type="text" id="customCmdInput" placeholder="e.g. aider"
              onkeydown="if(event.key==='Enter') submitCustomCmd(); if(event.key==='Escape') hideCustomCmd();">
       <div class="modal-buttons">
@@ -1714,7 +1753,7 @@
              onkeydown="if(event.key==='Enter') createFolder()">
       <!-- AI picker (v2.12) — hidden until a second AI is switched on in Settings -->
       <div id="createAiRow" style="display:none; margin: 2px 0 12px;">
-        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">Which AI will you use here?</div>
+        <div style="font-size: 12px; color: var(--muted2); margin-bottom: 6px;">Which AI will you use here?</div>
         <div id="createAiPills" style="display:flex; flex-wrap: wrap; gap: 6px;"></div>
       </div>
       <div class="error-text" id="createError"></div>
@@ -1729,8 +1768,8 @@
   <div class="modal-overlay" id="updateModal">
     <div class="modal" style="width: 540px; max-height: 90vh; overflow-y: auto;">
       <h2 id="updateModalTitle">Checking for updates&hellip;</h2>
-      <div id="updateModalBody" style="font-size: 13px; color: #bbb; line-height: 1.6; margin-bottom: 18px; min-height: 40px;">
-        <div style="color: #888;">One moment&hellip;</div>
+      <div id="updateModalBody" style="font-size: 13px; color: var(--ink2); line-height: 1.6; margin-bottom: 18px; min-height: 40px;">
+        <div style="color: var(--muted);">One moment&hellip;</div>
       </div>
       <div class="modal-buttons" id="updateModalFooter">
         <button class="btn btn-ghost" onclick="hideUpdateModal()">Close</button>
@@ -1742,7 +1781,7 @@
   <div class="modal-overlay" id="setupClaudeModal">
     <div class="modal" style="width: 520px;">
       <h2 id="setupClaudeTitle">One more step — install Claude Code</h2>
-      <div style="font-size: 13px; color: #bbb; line-height: 1.7; margin-bottom: 16px;" id="setupClaudeBody"></div>
+      <div style="font-size: 13px; color: var(--ink2); line-height: 1.7; margin-bottom: 16px;" id="setupClaudeBody"></div>
       <div class="modal-buttons">
         <button class="btn btn-ghost" onclick="hideSetupClaude()">Close</button>
         <button class="btn btn-primary" onclick="retrySetupClaude()">I've installed it — try again</button>
@@ -1754,12 +1793,12 @@
   <div class="modal-overlay" id="noBrainModal">
     <div class="modal" style="width: 460px;">
       <h2>Set up brain/ for this project?</h2>
-      <div style="font-size: 13px; color: #bbb; line-height: 1.6; margin-bottom: 18px;">
-        This project doesn't have a <strong style="color:#b388ff;">brain/</strong> folder yet — that's where Claude keeps short notes about objective, what's done, what's next, and decisions.
+      <div style="font-size: 13px; color: var(--ink2); line-height: 1.6; margin-bottom: 18px;">
+        This project doesn't have a <strong style="color:var(--accent2);">brain/</strong> folder yet — that's where Claude keeps short notes about objective, what's done, what's next, and decisions.
         <br><br>
         Setting it up creates four small starter files. Then I can build your Status Report.
       </div>
-      <div style="font-size: 12px; color: #888; margin-bottom: 14px;" id="noBrainProjectName"></div>
+      <div style="font-size: 12px; color: var(--muted); margin-bottom: 14px;" id="noBrainProjectName"></div>
       <div class="modal-buttons">
         <button class="btn btn-ghost" onclick="hideNoBrainModal()">Cancel</button>
         <button class="btn btn-primary" id="setupBrainBtn" onclick="confirmSetupBrain()">Set up brain/ and continue</button>
@@ -1771,12 +1810,12 @@
   <div class="modal-overlay" id="memoryPromptModal">
     <div class="modal" style="width: 480px;">
       <h2>Set up project memory for Claude?</h2>
-      <div style="font-size: 13px; color: #bbb; line-height: 1.6; margin-bottom: 18px;">
-        When you create a new project, this app makes a <strong style="color:#b388ff;">brain/</strong> folder
+      <div style="font-size: 13px; color: var(--ink2); line-height: 1.6; margin-bottom: 18px;">
+        When you create a new project, this app makes a <strong style="color:var(--accent2);">brain/</strong> folder
         — four small notes Claude can use to remember what you're working on.
         <br><br>
         Want Claude to read &amp; update those notes automatically? This adds a small section to your
-        global <strong style="color:#b388ff;">~/.claude/CLAUDE.md</strong> file. You can change this later in Settings.
+        global <strong style="color:var(--accent2);">~/.claude/CLAUDE.md</strong> file. You can change this later in Settings.
       </div>
       <div class="modal-buttons">
         <button class="btn btn-ghost" onclick="dismissMemoryPrompt(false)">Not now</button>
@@ -2017,8 +2056,8 @@
       const grid = document.getElementById('grid');
       grid.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
-          <h2 style="color: #b388ff; margin-bottom: 12px;">Welcome to Terminal Project Dashboard</h2>
-          <p style="color: #999; font-size: 14px; max-width: 420px; margin: 0 auto 24px; line-height: 1.6;">
+          <h2 style="color: var(--accent2); margin-bottom: 12px;">Welcome to Terminal Project Dashboard</h2>
+          <p style="color: var(--muted2); font-size: 14px; max-width: 420px; margin: 0 auto 24px; line-height: 1.6;">
             To get started, choose the folder where your Claude Code projects live.
             Each subfolder with a <strong style="color: #e94560;">CLAUDE.md</strong> file will show up as a project.
           </p>
@@ -2121,7 +2160,7 @@
       const isLocalAi = kw === 'localai' || res.missingCmd === 'ollama';
       const codeRow = c => `
         <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
-          <code id="setupInstallCmd" style="flex:1; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:6px; padding:8px 10px; font-size:12px; user-select:all;">${c}</code>
+          <code id="setupInstallCmd" style="flex:1; background:rgba(var(--fg),0.06); border:1px solid rgba(var(--fg),0.12); border-radius:6px; padding:8px 10px; font-size:12px; user-select:all;">${c}</code>
           <button class="btn btn-secondary btn-small" onclick="copyInstallCmd(this)">Copy</button>
         </div>`;
       const restartNote = `When it finishes, <strong style="color:#e94560;">restart this dashboard</strong> and click Launch again.`;
@@ -2164,7 +2203,7 @@
           <li><strong>AWS credentials</strong> for your company account with permission to use Bedrock — ask your AWS admin for those.</li>
         </ol>
         Your IT or AWS admin has the setup steps that create the <code>${escapeHtml(res.missingCmd)}</code> command. Run them, ${restartNote}
-        <div style="margin-top:10px; color:#888;">If your setup named the command something else, open <strong>Settings</strong> and type that name under <strong>Claude on AWS Bedrock</strong>.</div>`;
+        <div style="margin-top:10px; color:var(--muted);">If your setup named the command something else, open <strong>Settings</strong> and type that name under <strong>Claude on AWS Bedrock</strong>.</div>`;
       } else if (kw === 'codex') {
         title = 'One more step — install Codex CLI';
         body = `
@@ -2273,7 +2312,7 @@
       const body = document.getElementById('updateModalBody');
       const footer = document.getElementById('updateModalFooter');
       title.textContent = 'Checking for updates…';
-      body.innerHTML = '<div style="color:#888;">One moment…</div>';
+      body.innerHTML = '<div style="color:var(--muted);">One moment…</div>';
       footer.innerHTML = '<button class="btn btn-ghost" onclick="hideUpdateModal()">Close</button>';
       modal.classList.add('active');
       try {
@@ -2281,28 +2320,28 @@
         if (!res || !res.success) {
           title.textContent = 'Could not check for updates';
           body.innerHTML = '<p>The app couldn\'t reach GitHub to check for updates.</p>'
-            + '<p style="margin-top:8px; color:#888; font-size:12px;">Network problem? Check your internet connection and try again.</p>'
-            + (res && res.error ? `<p style="margin-top:8px; color:#666; font-size:11px; font-family:Consolas,monospace;">${escapeHtml(res.error)}</p>` : '');
+            + '<p style="margin-top:8px; color:var(--muted); font-size:12px;">Network problem? Check your internet connection and try again.</p>'
+            + (res && res.error ? `<p style="margin-top:8px; color:var(--faint); font-size:11px; font-family:Consolas,monospace;">${escapeHtml(res.error)}</p>` : '');
           return;
         }
         if (res.isUpdate) {
           title.textContent = '🎉 New version available!';
           const sizeMB = res.downloadSize ? ' (' + (res.downloadSize / 1024 / 1024).toFixed(0) + ' MB)' : '';
           const dateLine = res.releasedAt
-            ? `<div style="font-size:11px; color:#888; margin-bottom:10px;">Latest released ${escapeHtml(res.releasedAt)}</div>`
+            ? `<div style="font-size:11px; color:var(--muted); margin-bottom:10px;">Latest released ${escapeHtml(res.releasedAt)}</div>`
             : '';
 
           // Build the delta notes — one section per intermediate release
           const intermediates = (res.intermediateReleases && res.intermediateReleases.length)
             ? res.intermediateReleases
             : [{ version: res.latest, releasedAt: res.releasedAt, notes: res.notes }];
-          let deltaHtml = '<div style="background:rgba(83,52,131,0.15); border-left:3px solid #b388ff; padding:12px 14px; border-radius:4px; margin:10px 0; font-size:13px; line-height:1.55; max-height:260px; overflow-y:auto;">';
-          deltaHtml += '<div style="color:#b388ff; font-weight:600; margin-bottom:8px;">What\'s changed since v' + escapeHtml(res.current) + ':</div>';
+          let deltaHtml = '<div style="background:rgba(83,52,131,0.15); border-left:3px solid var(--accent2); padding:12px 14px; border-radius:4px; margin:10px 0; font-size:13px; line-height:1.55; max-height:260px; overflow-y:auto;">';
+          deltaHtml += '<div style="color:var(--accent2); font-weight:600; margin-bottom:8px;">What\'s changed since v' + escapeHtml(res.current) + ':</div>';
           intermediates.forEach((r, i) => {
-            const sep = i > 0 ? 'border-top:1px solid rgba(255,255,255,0.08); margin-top:10px; padding-top:10px;' : '';
-            const date = r.releasedAt ? ` <span style="font-size:11px; color:#888;">(${escapeHtml(r.releasedAt)})</span>` : '';
+            const sep = i > 0 ? 'border-top:1px solid rgba(var(--fg),0.08); margin-top:10px; padding-top:10px;' : '';
+            const date = r.releasedAt ? ` <span style="font-size:11px; color:var(--muted);">(${escapeHtml(r.releasedAt)})</span>` : '';
             deltaHtml += `<div style="${sep}"><div style="color:#e94560; font-weight:600; font-size:13px; margin-bottom:4px;">v${escapeHtml(r.version)}${date}</div>`;
-            deltaHtml += r.notes ? `<div style="white-space:pre-wrap; color:#ddd;">${escapeHtml(r.notes)}</div>` : '<div style="color:#888; font-style:italic;">(no notes)</div>';
+            deltaHtml += r.notes ? `<div style="white-space:pre-wrap; color:var(--ink2);">${escapeHtml(r.notes)}</div>` : '<div style="color:var(--muted); font-style:italic;">(no notes)</div>';
             deltaHtml += '</div>';
           });
           deltaHtml += '</div>';
@@ -2324,7 +2363,7 @@
         } else {
           title.textContent = '✅ You\'re up to date';
           body.innerHTML = `<p>You're on the latest version (v${escapeHtml(res.current)}).</p>`
-            + (res.releasedAt ? `<p style="margin-top:8px; font-size:12px; color:#888;">This release came out ${escapeHtml(res.releasedAt)}.</p>` : '');
+            + (res.releasedAt ? `<p style="margin-top:8px; font-size:12px; color:var(--muted);">This release came out ${escapeHtml(res.releasedAt)}.</p>` : '');
         }
       } catch (err) {
         title.textContent = 'Could not check for updates';
@@ -2341,12 +2380,12 @@
       title.textContent = 'Downloading v' + latest + '…';
       const totalMB = downloadSize ? (downloadSize / 1024 / 1024).toFixed(1) : '?';
       body.innerHTML = `
-        <div style="margin-bottom:10px; font-size:13px; color:#bbb;">Hang on, downloading the installer…</div>
-        <div style="background:#0f1729; height:14px; border-radius:7px; overflow:hidden; border:1px solid rgba(255,255,255,0.1);">
+        <div style="margin-bottom:10px; font-size:13px; color:var(--ink2);">Hang on, downloading the installer…</div>
+        <div style="background:var(--field); height:14px; border-radius:7px; overflow:hidden; border:1px solid rgba(var(--fg),0.1);">
           <div id="updateDownloadFill" style="background:#e94560; height:100%; width:0%; transition:width 0.2s;"></div>
         </div>
-        <div id="updateDownloadStatus" style="margin-top:6px; font-size:11px; color:#888;">0 / ${totalMB} MB</div>
-        <div style="margin-top:14px; font-size:11px; color:#888; line-height:1.6;">When the download finishes, the installer will run automatically and the app will restart on the new version. Windows may show a "More info → Run anyway" warning — that's normal (the app isn't code-signed).</div>
+        <div id="updateDownloadStatus" style="margin-top:6px; font-size:11px; color:var(--muted);">0 / ${totalMB} MB</div>
+        <div style="margin-top:14px; font-size:11px; color:var(--muted); line-height:1.6;">When the download finishes, the installer will run automatically and the app will restart on the new version. Windows may show a "More info → Run anyway" warning — that's normal (the app isn't code-signed).</div>
       `;
       footer.innerHTML = '<button class="btn btn-ghost" onclick="hideUpdateModal()" disabled style="opacity:0.5;">Close</button>';
 
@@ -2538,8 +2577,8 @@
     function updateAiToggleVisual(key, on) {
       const slider = document.getElementById('aiSlider-' + key);
       const knob = document.getElementById('aiKnob-' + key);
-      slider.style.background = on ? '#533483' : '#333';
-      knob.style.background = on ? '#b388ff' : '#888';
+      slider.style.background = on ? '#533483' : 'var(--track)';
+      knob.style.background = on ? 'var(--accent2)' : 'var(--muted)';
       knob.style.left = on ? '22px' : '2px';
     }
     async function toggleAiEnabled(key, on) {
@@ -2659,8 +2698,8 @@
     function updateThinkVisual(on) {
       const slider = document.getElementById('thinkSlider');
       const knob = document.getElementById('thinkKnob');
-      slider.style.background = on ? '#d97706' : '#333';
-      knob.style.background = on ? '#ffcc80' : '#888';
+      slider.style.background = on ? '#d97706' : 'var(--track)';
+      knob.style.background = on ? '#ffcc80' : 'var(--muted)';
       knob.style.left = on ? '22px' : '2px';
     }
 
@@ -2742,8 +2781,8 @@
     function updateBeepVisual(on) {
       const slider = document.getElementById('beepSlider');
       const knob = document.getElementById('beepKnob');
-      slider.style.background = on ? '#533483' : '#333';
-      knob.style.background = on ? '#b388ff' : '#888';
+      slider.style.background = on ? '#533483' : 'var(--track)';
+      knob.style.background = on ? 'var(--accent2)' : 'var(--muted)';
       knob.style.left = on ? '22px' : '2px';
     }
 
@@ -2755,8 +2794,8 @@
     function updateBrainVisual(on) {
       const slider = document.getElementById('brainSlider');
       const knob = document.getElementById('brainKnob');
-      slider.style.background = on ? '#533483' : '#333';
-      knob.style.background = on ? '#b388ff' : '#888';
+      slider.style.background = on ? '#533483' : 'var(--track)';
+      knob.style.background = on ? 'var(--accent2)' : 'var(--muted)';
       knob.style.left = on ? '22px' : '2px';
     }
 
@@ -2768,8 +2807,8 @@
     function updateTabColorVisual(on) {
       const slider = document.getElementById('tabColorSlider');
       const knob = document.getElementById('tabColorKnob');
-      slider.style.background = on ? '#533483' : '#333';
-      knob.style.background = on ? '#b388ff' : '#888';
+      slider.style.background = on ? '#533483' : 'var(--track)';
+      knob.style.background = on ? 'var(--accent2)' : 'var(--muted)';
       knob.style.left = on ? '22px' : '2px';
     }
 
@@ -2782,8 +2821,8 @@
     function updateMemoryVisual(on) {
       const slider = document.getElementById('memorySlider');
       const knob = document.getElementById('memoryKnob');
-      slider.style.background = on ? '#533483' : '#333';
-      knob.style.background = on ? '#b388ff' : '#888';
+      slider.style.background = on ? '#533483' : 'var(--track)';
+      knob.style.background = on ? 'var(--accent2)' : 'var(--muted)';
       knob.style.left = on ? '22px' : '2px';
     }
 
@@ -2806,7 +2845,7 @@
       if (!t) {
         t = document.createElement('div');
         t.id = 'memoryToast';
-        t.style.cssText = 'position:fixed;bottom:20px;right:20px;max-width:340px;background:#16213e;border:1px solid rgba(179,136,255,0.55);border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.5;color:#e0e0e0;box-shadow:0 8px 30px rgba(0,0,0,0.5);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;z-index:9999;';
+        t.style.cssText = 'position:fixed;bottom:20px;right:20px;max-width:340px;background:var(--panel);border:1px solid rgba(179,136,255,0.55);border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.5;color:var(--ink);box-shadow:0 8px 30px rgba(0,0,0,0.5);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;z-index:9999;';
         t.innerHTML = '✓ <b>Project memory is on.</b> Claude will now remember your projects across sessions. <span style="opacity:.7">You can turn it off in Settings.</span>';
         document.body.appendChild(t);
       }
@@ -3239,10 +3278,15 @@
     function metersHidden() {
       try { return JSON.parse(localStorage.getItem('cpdMetersHidden') || '{}') || {}; } catch (e) { return {}; }
     }
-    function meterHidden(key) { return !!metersHidden()[key]; }
+    // The prepaid Kimi API balance is off unless the user ticks it (stored as an explicit false).
+    function meterHidden(key) {
+      const v = metersHidden()[key];
+      return key === 'kimi' ? v !== false : !!v;
+    }
     function setMeterShown(key, on) {
       const h = metersHidden();
-      if (on) delete h[key]; else h[key] = true;
+      if (key === 'kimi') h[key] = on ? false : true;
+      else if (on) delete h[key]; else h[key] = true;
       try { localStorage.setItem('cpdMetersHidden', JSON.stringify(h)); } catch (e) {}
       renderUsage();
       renderOtherUsage();
@@ -3393,6 +3437,61 @@ Check and report, in a short plain-English table (tool · installed? · version 
 - Git (git --version)
 
 Then list at most three things worth fixing, most important first, each with one sentence on why — and ask me which, if any, to do.`
+      },
+      {
+        title: '📊 Add the status line',
+        where: 'Claude Code',
+        intro: `Shows the model, effort level, git branch, how full the conversation is and an estimated cost at the bottom of Claude Code. <strong>Claude Code only</strong> — the other AIs don't use this.`,
+        prompt: `Add a status line to Claude Code on this computer: the line at the bottom that shows the model, effort level, git branch, how full the conversation is, and an estimated cost. I'm not technical, so explain each step in one plain sentence.
+
+1. Check Node.js is installed (node --version). If it isn't, tell me to get it from nodejs.org and stop.
+2. Save the script below as statusline.js inside the .claude folder in my home folder. If that file already exists, show me what's in it and ask before replacing it.
+3. Open settings.json in the same .claude folder and add the setting below, using the real full path to statusline.js. Keep everything else in that file exactly as it is. If it already has a statusLine setting, ask me before changing it.
+   "statusLine": { "type": "command", "command": "node \\"<full path to statusline.js>\\"" }
+4. Test it by sending this sample into the script and checking that it prints one line:
+   {"model":{"display_name":"Sonnet 5.5"},"effort":{"level":"medium"},"context_window":{"used_percentage":7},"cost":{"total_cost_usd":0.17}}
+5. Ask me one question: do I want Claude to start in auto mode every time? Explain that auto mode lets it work without asking permission for most steps. If I say yes, set "defaultMode": "auto" inside "permissions" in settings.json. If I say no, leave it alone.
+6. Tell me that if I don't see the line, I should close Claude Code and open it again.
+
+The script:
+
+const { execFileSync } = require('child_process');
+
+let raw = '';
+process.stdin.setEncoding('utf8');
+process.stdin.on('data', (chunk) => (raw += chunk));
+process.stdin.on('end', () => {
+  let d = {};
+  try { d = JSON.parse(raw) || {}; } catch (_) {}
+
+  const c = (n, s) => '\\x1b[' + n + 'm' + s + '\\x1b[0m';
+  const parts = [c(96, (d.model && d.model.display_name) || 'Claude')];
+
+  const lvl = d.effort && d.effort.level;
+  if (lvl) parts.push(c(95, '⚡ ' + (lvl === 'xhigh' ? 'extra high' : lvl)));
+
+  const dir = (d.workspace && d.workspace.current_dir) || d.cwd || process.cwd();
+  try {
+    const branch = execFileSync('git', ['branch', '--show-current'], {
+      cwd: dir,
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 1000,
+    }).toString().trim();
+    if (branch) parts.push(c(93, branch));
+  } catch (_) {}
+
+  const cw = d.context_window || {};
+  const pct = Math.round(cw.used_percentage || 0);
+  parts.push(c(pct >= 80 ? 91 : pct >= 50 ? 93 : 32, pct + '% context'));
+
+  const cost = d.cost && d.cost.total_cost_usd;
+  if (cost !== undefined && cost !== null) {
+    parts.push(c(94, '~$' + Number(cost).toFixed(2)));
+  }
+
+  process.stdout.write(parts.join(c(2, '  ·  ')));
+});
+`
       }
     ];
 
@@ -3431,7 +3530,7 @@ Then list at most three things worth fixing, most important first, each with one
           w.classList.remove('visible');
         } else {
           w.innerHTML = '<div class="usage-row" style="opacity:.7"><span class="usage-label">Usage</span>'
-            + '<span style="font-size:10px;color:rgba(255,255,255,0.5)">checking…</span></div>';
+            + '<span style="font-size:10px;color:rgba(var(--fg),0.5)">checking…</span></div>';
           w.title = 'Checking your Claude usage…';
           w.classList.add('visible');
         }
@@ -3615,7 +3714,7 @@ Then list at most three things worth fixing, most important first, each with one
       // Outer ring — Session
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.lineWidth = lw; ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.stroke();
+      ctx.lineWidth = lw; ctx.strokeStyle = 'rgba(var(--fg),0.22)'; ctx.stroke();
       ctx.beginPath();
       ctx.arc(cx, cy, r, start, start + (Math.PI * 2) * (trayClamp(sessionPct) / 100));
       ctx.lineWidth = lw; ctx.strokeStyle = trayColor(sessionPct); ctx.lineCap = 'round'; ctx.stroke();
@@ -3624,7 +3723,7 @@ Then list at most three things worth fixing, most important first, each with one
         const rr = r - lw - 2;
         if (rr > 1) {
           ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill();
+          ctx.fillStyle = 'rgba(var(--fg),0.12)'; ctx.fill();
           ctx.beginPath(); ctx.moveTo(cx, cy);
           ctx.arc(cx, cy, rr, start, start + (Math.PI * 2) * (trayClamp(weekPct) / 100));
           ctx.closePath();
@@ -3663,8 +3762,8 @@ Then list at most three things worth fixing, most important first, each with one
       const slider = document.getElementById('traySlider');
       const knob = document.getElementById('trayKnob');
       if (!slider) return;
-      slider.style.background = on ? '#533483' : '#333';
-      knob.style.background = on ? '#b388ff' : '#888';
+      slider.style.background = on ? '#533483' : 'var(--track)';
+      knob.style.background = on ? 'var(--accent2)' : 'var(--muted)';
       knob.style.left = on ? '22px' : '2px';
     }
 
@@ -4243,5 +4342,33 @@ Then list at most three things worth fixing, most important first, each with one
     loadSpend(false); // 💸 refresh spend data on app launch (background)
   </script>
 
+<script>
+  // Colour themes. Opens Light unless the user has clicked the button before.
+  const THEMES = ['light', 'slate', 'steel', 'dark', 'classic'];
+  const THEME_LABEL = { light: '☀ Light', slate: '◑ Slate', steel: '◐ Steel', dark: '☾ Dark', classic: '◆ Blurple' };
+  let currentTheme = 'light';
+  try { const t = localStorage.getItem('cpdTheme'); if (THEMES.includes(t)) currentTheme = t; } catch (e) {}
+  function paintTheme() {
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    const b = document.getElementById('themeBtn');
+    if (b) b.textContent = THEME_LABEL[currentTheme];
+    // Spend section follows the app theme until the user picks its own light/dark.
+    try {
+      if (!localStorage.getItem('cpdSpendTheme') && typeof spEl === 'function' && spEl('spendSection')) {
+        const light = currentTheme === 'light' || currentTheme === 'slate';
+        spEl('spendSection').classList.toggle('light', light);
+        spEl('spendThemeBtn').textContent = light ? '🌙 Dark' : '☀️ Light';
+        spApplyAll();
+      }
+    } catch (e) {}
+  }
+  function cycleTheme() {
+    currentTheme = THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length];
+    try { localStorage.setItem('cpdTheme', currentTheme); } catch (e) {}
+    paintTheme();
+  }
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  window.addEventListener('DOMContentLoaded', paintTheme);
+</script>
 </body>
 </html>
