@@ -749,6 +749,36 @@
       color: #f5a623;
     }
 
+    .fav-check { user-select: none; }
+    .fav-check.pending { opacity: 0.4; }
+    /* Solid gold = this favorite also has a shortcut icon in the toolbar */
+    .fav-check.pinned { background: #f5a623; color: #1a1a2e; }
+
+    /* Shortcut icons, centred in the space beside the sort buttons */
+    .sort-row { display: flex; align-items: center; gap: 10px 24px; flex-wrap: wrap; }
+    .sort-row.has-shortcuts { flex: 1 1 auto; }
+    .shortcut-bar { display: none; flex: 1 1 auto; align-items: center; justify-content: center; gap: 10px; }
+    .sort-row.has-shortcuts .shortcut-bar { display: flex; }
+    .shortcut-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid rgba(var(--fg),0.2);
+      border-radius: 9px;
+      background: rgba(var(--fg),0.07);
+      color: var(--ink-strong);
+      font-family: inherit;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .shortcut-btn:hover, .shortcut-btn:focus-visible { transform: translateY(-2px); border-color: #f5a623; background: rgba(245,166,35,0.18); outline: none; }
+    .shortcut-btn.initials { font-size: 12px; font-weight: 700; color: #fff; }
+
     .folder-card.archived-card { opacity: 0.6; }
     .folder-card.archived-card:hover { opacity: 0.9; }
 
@@ -1096,12 +1126,15 @@
       <span class="folder-count" id="rootPath" style="margin-left: 8px; color: var(--faint);"></span>
       <button class="btn btn-ghost btn-small" onclick="refreshFolders()">Refresh</button>
     </div>
+    <div class="sort-row" id="sortRow">
     <div class="sort-group">
       <label>Sort by:</label>
       <button class="sort-btn active" id="sort-modified" onclick="setSort('modified')">Last Modified</button>
       <button class="sort-btn" id="sort-created" onclick="setSort('created')">Date Created</button>
       <button class="sort-btn" id="sort-name" onclick="setSort('name')">Name</button>
       <button class="sort-btn" id="sort-ai" onclick="setSort('ai')" title="Group projects by the AI their Launch button starts">AI</button>
+    </div>
+    <div class="shortcut-bar" id="shortcutBar" aria-label="Project shortcuts"></div>
     </div>
   </div>
 
@@ -1508,6 +1541,27 @@
             <label><input type="checkbox" id="meterToggle-kimi" onchange="setMeterShown('kimi', this.checked)"><span class="ai-dot ai-dot-opencode"></span>Kimi API balance</label>
           </div>
           <div style="font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5;">A meter only ever appears when that AI is signed in on this computer — so you won't see ones you don't use. Untick any you'd rather hide. The Kimi Code meter is live while Kimi Code is open; the rest of the time it shows the last reading, faded.</div>
+        </div>
+
+      <div style="margin-top: 14px; padding: 14px 14px; background: rgba(83,52,131,0.25); border: 1px solid rgba(179,136,255,0.2); border-radius: 8px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="flex: 1; padding-right: 14px;">
+              <strong style="color: var(--accent2); font-size: 13px;">Shortcut icons</strong>
+              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px; line-height: 1.5;">Double-click the ★ on a project to put its icon next to the sort buttons. Click the icon to launch that project. Double-click the ★ again to take it off.</div>
+            </div>
+            <select id="shortcutLimitSelect" onchange="changeShortcutLimit(this.value)" aria-label="How many shortcut icons to show" style="flex-shrink: 0; background: var(--field); color: var(--ink-strong); border: 1px solid rgba(var(--fg),0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none; cursor: pointer;">
+              <option value="1">Up to 1</option>
+              <option value="2">Up to 2</option>
+              <option value="3">Up to 3</option>
+              <option value="4">Up to 4</option>
+              <option value="5">Up to 5</option>
+              <option value="6">Up to 6</option>
+              <option value="7">Up to 7</option>
+              <option value="8">Up to 8</option>
+              <option value="9">Up to 9</option>
+              <option value="10">Up to 10</option>
+            </select>
+          </div>
         </div>
 
       <!-- Prompt library: ready-made prompts people paste into their AI to set things up -->
@@ -1933,6 +1987,7 @@
     }
 
     function renderFolders() {
+      renderShortcuts();
       let filtered = folders;
       // Always respect the Active / Archived / All view — even while searching.
       // (Searching under "Active" only surfaces active projects; switch to
@@ -1983,7 +2038,9 @@
         const badge = f.hasClaudeMd ? '<span class="badge">CLAUDE.md</span>' : '';
         const archivedClass = f.archived ? ' archived-card' : '';
         const checkClass = f.archived ? ' checked' : '';
-        const favClass = f.favorite ? ' checked' : '';
+        const pinned = shortcuts.includes(f.path);
+        const favClass = (f.favorite ? ' checked' : '') + (pinned ? ' pinned' : '');
+        const favTip = (f.favorite ? 'Remove from favorites' : 'Add to favorites') + (pinned ? ' · Double-click: remove shortcut icon' : ' · Double-click: add a shortcut icon up top');
         let subLine = '';
         if (f.subprojects && f.subprojects.length > 0) {
           const list = f.subprojects.map(s => s.split('/').slice(1).join('/')).join('\\n');
@@ -2009,7 +2066,7 @@
               ${badge}
             </div>
             <div style="display:flex; flex-direction:column; gap:6px;">
-              <div class="fav-check${favClass}" onclick="toggleFavorite('${escapedPath}')" title="${f.favorite ? 'Remove from favorites' : 'Add to favorites'}">&#9733;</div>
+              <div class="fav-check${favClass}" onclick="onStarClick(this, '${escapedPath}')" title="${favTip}">&#9733;</div>
               <div class="archive-check${checkClass}" onclick="toggleArchive('${escapedPath}')" title="${f.archived ? 'Unarchive' : 'Archive'}">&#10003;</div>
             </div>
           </div>
@@ -2439,8 +2496,149 @@
       await window.api.toggleFavorite(realPath);
       const folder = folders.find(f => f.path === realPath);
       if (folder) folder.favorite = !folder.favorite;
+      if (folder && !folder.favorite && shortcuts.includes(realPath)) {
+        await saveShortcuts(shortcuts.filter(p => p !== realPath));
+        return;
+      }
       renderFolders();
     }
+
+    // ---- Shortcut icons (double-click a star) ----
+    // A shortcut is always a favorite too: un-starring a project drops its icon.
+    let shortcuts = [];        // folder paths, in the order they were added
+    let shortcutLimit = 3;
+    const STAR_DOUBLE_MS = 400;
+    let starClick = null;      // { path, timer } while waiting for a possible 2nd click
+
+    // The browser's own dblclick event can't be used: adding a star redraws the
+    // tiles, so the two clicks land on different elements. Adding happens at once;
+    // removing waits, or the tile would vanish from the Favorites tab mid double-click.
+    function onStarClick(el, path) {
+      if (starClick && starClick.path === path) {
+        clearTimeout(starClick.timer);
+        starClick = null;
+        toggleShortcut(path);
+        return;
+      }
+      const folder = folders.find(f => f.path === path);
+      const removing = !!(folder && folder.favorite);
+      if (removing) el.classList.add('pending');
+      const click = { path };
+      click.timer = setTimeout(() => {
+        if (starClick === click) starClick = null;
+        if (removing) toggleFavorite(path);
+      }, STAR_DOUBLE_MS);
+      starClick = click;
+      if (!removing) toggleFavorite(path);
+    }
+
+    // Saved shortcuts that can be shown: skips archived projects and folders that are gone.
+    function liveShortcuts() {
+      return shortcuts.map(p => folders.find(f => f.path === p)).filter(f => f && !f.archived);
+    }
+    async function saveShortcuts(list) {
+      shortcuts = list;
+      renderFolders();
+      await window.api.setShortcuts(list);
+    }
+    async function toggleShortcut(path) {
+      const folder = folders.find(f => f.path === path);
+      if (!folder) return;
+      if (shortcuts.includes(path)) {
+        await saveShortcuts(shortcuts.filter(p => p !== path));
+        return;
+      }
+      if (folder.archived) {
+        showToast('Archived projects can’t have a shortcut icon. Unarchive it first.');
+      } else if (liveShortcuts().length >= shortcutLimit) {
+        showToast(`You already have ${shortcutLimit} shortcut icon${shortcutLimit === 1 ? '' : 's'}. Double-click the ★ on one to remove it, or raise the limit in Settings → Shortcut icons.`);
+      } else {
+        await saveShortcuts([...shortcuts, path]);
+        return;
+      }
+      renderFolders(); // clears the half-faded star
+    }
+    async function changeShortcutLimit(v) {
+      const s = await window.api.setShortcutLimit(v);
+      shortcutLimit = s.limit;
+      renderShortcuts();
+    }
+    async function loadShortcuts() {
+      try {
+        const s = await window.api.getShortcuts();
+        shortcuts = s.list;
+        shortcutLimit = s.limit;
+        renderFolders();
+      } catch (e) {}
+    }
+
+    // First match wins, so specific words come before general ones.
+    const SHORTCUT_ICONS = [
+      [/minecraft/, '⛏️'], [/pirate/, '🏴‍☠️'], [/roblox|\bgames?\b/, '🎮'], [/3d|\bprint/, '🖨️'], [/video|tiktok|youtube|film/, '🎬'],
+      [/podcast|\bpod\b/, '🎙️'], [/music|playlist|song/, '🎵'], [/photo|image|picture/, '🖼️'], [/glass(es)?\b/, '🕶️'],
+      [/stock|trad(er|ing)|invest/, '📈'], [/tax(es)?\b/, '🧾'], [/payroll|financ|money|budget|revenue|p&l|bank/, '💰'],
+      [/subscription/, '💳'], [/inventory|warehouse/, '📦'], [/lease|real estate|house|home\b/, '🏠'], [/menu|recipe|food|restaurant|kitchen/, '🍽️'],
+      [/bathroom/, '🚽'], [/dispute|legal|law\b|court|trust/, '⚖️'], [/patent|invent/, '💡'], [/hiring|recruit|\bats\b|remagent/, '🧑‍💼'],
+      [/\bjobs?\b|career|resume/, '💼'], [/travel|trip|holiday|vacation|flight/, '✈️'], [/health|medical|care\b|novartis|clinic/, '🩺'],
+      [/water/, '💧'], [/energy|power/, '⚡'], [/asteroid|space/, '☄️'], [/snake/, '🐍'], [/rainbow/, '🌈'], [/vine|garden|plant/, '🌿'],
+      [/accident|car\b|auto\b/, '🚗'], [/parks?\b/, '🌲'], [/watch|clock|time/, '⏱️'], [/mouse/, '🖱️'], [/training|school|student|course|learn/, '🎓'],
+      [/proposal|\brf[ipq]s?\b|\bbid\b|contract/, '📑'], [/buy|sell|shop|store|retail|target|kroger/, '🛒'], [/salon|barber|hair/, '💈'],
+      [/recall|memory|brain/, '🧠'], [/story|book|manuscript|novel/, '📖'], [/scribe|notes?\b|writing|obsidian/, '📝'], [/research|inspect|sniff/, '🔬'],
+      [/visitor|tracker/, '👣'], [/analytics|dashboard|report|data/, '📊'], [/market|adwords|\bads?\b/, '📣'], [/linked ?in|social/, '🔗'],
+      [/discord|sms|chat|message|email/, '💬'], [/call|phone|voice/, '📞'], [/review/, '⭐'], [/workshop|tools?\b|skills?\b/, '🛠️'],
+      [/browser|web|site|\.com/, '🌐'], [/keys?\b|secur|password/, '🔑'], [/secret/, '🔒'], [/pipeline/, '🛢️'], [/\btest|\bqa\b/, '🧪'],
+      [/agent|\bai\b|codex|kimi|robot|bot\b|claude|gpt|llm/, '🤖'], [/messing|play|fun\b/, '🎲'], [/apps?\b/, '📱'], [/consult|business|services/, '🏢']
+    ];
+    const INITIALS_COLORS = ['#b4325a', '#7a3fb8', '#2f62c4', '#0b7285', '#1c7a4a', '#9a5b12', '#8a3b2a', '#4a5568'];
+    // An icon already used by an earlier shortcut is skipped, so no two look alike;
+    // when nothing fits, fall back to the project's initials on a steady colour.
+    function shortcutIcon(f, used) {
+      for (const text of [f.name, f.summary || '']) {
+        const t = text.toLowerCase();
+        const hit = SHORTCUT_ICONS.find(([re, icon]) => !used.has(icon) && re.test(t));
+        if (hit) { used.add(hit[1]); return { icon: hit[1] }; }
+      }
+      const words = f.name.split(/[^A-Za-z0-9&]+/).filter(Boolean);
+      const initials = words.length > 1 ? words.slice(0, 3).map(w => w[0]).join('') : (words[0] || '?').slice(0, 2);
+      let hash = 0;
+      for (const ch of f.name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+      return { initials: initials.toUpperCase(), color: INITIALS_COLORS[hash % INITIALS_COLORS.length] };
+    }
+    function renderShortcuts() {
+      const bar = document.getElementById('shortcutBar');
+      const shown = liveShortcuts().slice(0, shortcutLimit);
+      const used = new Set();
+      bar.innerHTML = '';
+      for (const f of shown) {
+        const look = shortcutIcon(f, used);
+        const b = document.createElement('button');
+        b.className = 'shortcut-btn' + (look.icon ? '' : ' initials');
+        b.textContent = look.icon || look.initials;
+        if (look.color) b.style.background = look.color;
+        b.title = f.name + ' — ' + tileLaunchLabel(f.path);
+        b.setAttribute('aria-label', b.title);
+        b.onclick = () => openTerminal(f.path);
+        bar.appendChild(b);
+      }
+      document.getElementById('sortRow').classList.toggle('has-shortcuts', shown.length > 0);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      let t = document.getElementById('appToast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'appToast';
+        t.setAttribute('role', 'status');
+        t.style.cssText = 'position:fixed;bottom:20px;right:20px;max-width:340px;background:var(--panel);border:1px solid #f5a623;border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.5;color:var(--ink);box-shadow:0 8px 30px rgba(0,0,0,0.5);opacity:0;transition:opacity .3s;pointer-events:none;z-index:9999;';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      requestAnimationFrame(() => { t.style.opacity = '1'; });
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 6000);
+    }
+
     async function deleteFolder(escapedPath, name) {
       const realPath = escapedPath.replace(/\\\\/g, '\\');
       const warning =
@@ -2453,6 +2651,7 @@
       const res = await window.api.deleteFolder(realPath);
       if (res && res.success) {
         folders = folders.filter(f => f.path !== realPath);
+        shortcuts = shortcuts.filter(p => p !== realPath);
         renderFolders();
       } else {
         alert('Could not delete: ' + ((res && res.error) || 'unknown error'));
@@ -2739,6 +2938,7 @@
       try { syncLaunchCmdUI(); } catch (e) {}
       try { refreshAiToggleRows(); } catch (e) {}
       try { syncMeterToggles(); } catch (e) {}
+      document.getElementById('shortcutLimitSelect').value = String(shortcutLimit);
       try { renderPromptLibrary(); } catch (e) {}
       // 💸 Spend: the chart can't be drawn while the modal is hidden (it has no
       // width) — render now that it's visible, or kick off the first scan.
@@ -4337,6 +4537,7 @@ process.stdin.on('end', () => {
 
     // Load on start
     refreshLaunchSetup(); // fetch the launch AI default + per-project choices
+    loadShortcuts();      // which projects have an icon in the toolbar
     refreshFolders();
     maybeShowMemoryPrompt();
     loadSpend(false); // 💸 refresh spend data on app launch (background)

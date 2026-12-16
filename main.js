@@ -531,6 +531,28 @@ ipcMain.handle('toggle-favorite', async (event, folderPath) => {
   return settings.favorites[folderPath] || false;
 });
 
+// Shortcut icons in the toolbar (double-click a project's star). `shortcuts` is an
+// ordered list of folder paths; the limit is how many icons the toolbar shows.
+const DEFAULT_SHORTCUT_LIMIT = 3;
+const MAX_SHORTCUT_LIMIT = 10;
+function getShortcuts() {
+  const n = settings.shortcutLimit;
+  return {
+    list: Array.isArray(settings.shortcuts) ? settings.shortcuts : [],
+    limit: Number.isInteger(n) && n >= 1 && n <= MAX_SHORTCUT_LIMIT ? n : DEFAULT_SHORTCUT_LIMIT
+  };
+}
+ipcMain.handle('get-shortcuts', async () => getShortcuts());
+ipcMain.handle('set-shortcuts', async (event, list) => {
+  const clean = Array.isArray(list) ? [...new Set(list.filter(p => typeof p === 'string' && p))] : [];
+  saveSettings({ ...settings, shortcuts: clean });
+  return getShortcuts();
+});
+ipcMain.handle('set-shortcut-limit', async (event, limit) => {
+  saveSettings({ ...settings, shortcutLimit: parseInt(limit, 10) });
+  return getShortcuts();
+});
+
 // Delete a project folder (send to Recycle Bin). Guarded: only archived projects
 // inside the configured projectRoot can be deleted, so an accidental click on an
 // active project can't wipe a folder. Uses shell.trashItem so it's recoverable.
@@ -554,6 +576,7 @@ ipcMain.handle('delete-folder', async (event, folderPath) => {
     if (settings.archived) delete settings.archived[folderPath];
     if (settings.favorites) delete settings.favorites[folderPath];
     if (settings.summaries) delete settings.summaries[folderPath];
+    if (Array.isArray(settings.shortcuts)) settings.shortcuts = settings.shortcuts.filter(p => p !== folderPath);
     saveSettings(settings);
     return { success: true };
   } catch (err) {
