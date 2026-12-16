@@ -12,30 +12,35 @@
       --hdr-a:#FFFFFF; --hdr-b:#E9E3D8;
       --ink:#1F2430; --ink-strong:#0E1118; --ink2:#363D4C; --muted:#5C6371; --muted2:#4A5160; --faint:#767D8B;
       --track:#C9C3B8; --fg:24,28,40; --accent2:#6B3FD4;
+      --t-pink:#c21f3d; --t-green:#12693a; --t-amber:#8a4b00; --t-blue:#1b4fb0; --t-purple:#5b3a9c; --t-orange:#8f5000; --t-status:#5a2fb0;
     }
     :root[data-theme="slate"] {
       --bg:#C9C5BD; --panel:#EEEBE6; --field:#F7F5F1; --panel-hi:#B3ADA5;
       --hdr-a:#DAD6CE; --hdr-b:#B9B4AB;
       --ink:#1C1E23; --ink-strong:#000000; --ink2:#2A2E36; --muted:#454A52; --muted2:#383D45; --faint:#555B63;
       --track:#A39D94; --fg:28,30,35; --accent2:#5A2FC0;
+      --t-pink:#a11430; --t-green:#0e5530; --t-amber:#6f3c00; --t-blue:#173f8f; --t-purple:#4a2c86; --t-orange:#703e00; --t-status:#4a2594;
     }
     :root[data-theme="steel"] {
       --bg:#2A303A; --panel:#3C4552; --field:#262C35; --panel-hi:#4E5866;
       --hdr-a:#3C4552; --hdr-b:#50596A;
       --ink:#E8EDF4; --ink-strong:#FFFFFF; --ink2:#D0D7E2; --muted:#A5B0BF; --muted2:#B8C1CE; --faint:#8E9AAB;
       --track:#56606E; --fg:255,255,255; --accent2:#C9AEFF;
+      --t-pink:#ff93a5; --t-green:#86efac; --t-amber:#f5b97d; --t-blue:#93bbff; --t-purple:#c9b3ff; --t-orange:#ffb347; --t-status:#e0ceff;
     }
     :root[data-theme="dark"] {
       --bg:#0C0E12; --panel:#161A20; --field:#0A0C10; --panel-hi:#242932;
       --hdr-a:#161A20; --hdr-b:#202630;
       --ink:#E6E9EF; --ink-strong:#FFFFFF; --ink2:#C8CED8; --muted:#8993A2; --muted2:#9AA3B0; --faint:#6A7380;
       --track:#2E343D; --fg:255,255,255; --accent2:#B388FF;
+      --t-pink:#e94560; --t-green:#4ade80; --t-amber:#f5b97d; --t-blue:#60a5fa; --t-purple:#b39ddb; --t-orange:#ff9900; --t-status:#d4baff;
     }
     :root[data-theme="classic"] {
       --bg:#1a1a2e; --panel:#16213e; --field:#0f1729; --panel-hi:#0f3460;
       --hdr-a:#16213e; --hdr-b:#0f3460;
       --ink:#e0e0e0; --ink-strong:#fff; --ink2:#d4d4d4; --muted:#888; --muted2:#aaa; --faint:#666;
       --track:#333; --fg:255,255,255; --accent2:#b388ff;
+      --t-pink:#e94560; --t-green:#4ade80; --t-amber:#f5b97d; --t-blue:#60a5fa; --t-purple:#b39ddb; --t-orange:#ff9900; --t-status:#d4baff;
     }
     :root, :root[data-theme="light"], :root[data-theme="slate"] { color-scheme: light; }
     :root[data-theme="steel"], :root[data-theme="dark"], :root[data-theme="classic"] { color-scheme: dark; }
@@ -242,13 +247,13 @@
 
     .btn-status {
       background: rgba(179,136,255,0.18);
-      color: #d4baff;
+      color: var(--t-status);
       border: 1px solid rgba(179,136,255,0.35);
     }
     .btn-status:hover { background: rgba(179,136,255,0.32); color: var(--ink-strong); }
     .btn-status.exists {
       background: rgba(74,222,128,0.18);
-      color: #86efac;
+      color: var(--t-green);
       border-color: rgba(74,222,128,0.4);
     }
     .btn-status.exists:hover { background: rgba(74,222,128,0.32); color: var(--ink-strong); }
@@ -456,7 +461,7 @@
     }
 
     .folder-name .icon {
-      color: #e94560;
+      color: var(--t-pink);
       font-size: 18px;
     }
 
@@ -530,7 +535,7 @@
     .modal input:focus { border-color: #e94560; }
 
     .modal .error-text {
-      color: #e94560;
+      color: var(--t-pink);
       font-size: 12px;
       min-height: 18px;
       margin-bottom: 10px;
@@ -827,7 +832,7 @@
     }
     .summary-badge.error {
       background: rgba(233,69,96,0.2);
-      color: #e94560;
+      color: var(--t-pink);
       border: 1px solid rgba(233,69,96,0.4);
     }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -894,7 +899,7 @@
       border-top-left-radius: 0; border-bottom-left-radius: 0;
       padding: 5px 7px; margin-left: 1px;
     }
-    .launch-menu .cur { color: #4ade80; margin-left: 8px; }
+    .launch-menu .cur { color: var(--t-green); margin-left: 8px; }
 
     /* One colour per AI, so the Launch button says at a glance what it starts.
        Declared after .btn-primary so these win on the split button. */
@@ -918,7 +923,7 @@
     .ai-dot-custom   { background: #6d4aa8; }
 
     /* Settings: prompt library */
-    .prompt-item { border: 1px solid rgba(var(--fg),0.1); border-radius: 6px; margin-bottom: 6px; background: rgba(15,23,41,0.5); }
+    .prompt-item { border: 1px solid rgba(var(--fg),0.1); border-radius: 6px; margin-bottom: 6px; background: var(--field); }
     .prompt-item summary { cursor: pointer; padding: 8px 10px; font-size: 12px; color: var(--ink2); list-style: none; display: flex; align-items: center; gap: 8px; }
     .prompt-item summary::-webkit-details-marker { display: none; }
     .prompt-item summary::before { content: '▸'; color: var(--accent2); font-size: 10px; }
@@ -941,9 +946,9 @@
       font-size: 10px; padding: 2px 7px; border-radius: 8px; white-space: nowrap;
       background: rgba(var(--fg),0.06); color: var(--muted);
     }
-    .ai-badge.ok   { background: rgba(22,163,74,0.15); color: #4ade80; }
-    .ai-badge.warn { background: rgba(217,119,6,0.18); color: #fbbf24; }
-    .ai-row-note { font-size: 11px; color: #fbbf24; margin: 0 0 4px 16px; display: none; }
+    .ai-badge.ok   { background: rgba(22,163,74,0.15); color: var(--t-green); }
+    .ai-badge.warn { background: rgba(217,119,6,0.18); color: var(--t-amber); }
+    .ai-row-note { font-size: 11px; color: var(--t-amber); margin: 0 0 4px 16px; display: none; }
 
     /* New Project modal: AI picker pills (v2.12) */
     .ai-pill {
@@ -1022,7 +1027,7 @@
       padding: 0;
       transition: all 0.15s;
     }
-    .sum-row-clear:hover { background: rgba(233,69,96,0.2); color: #e94560; }
+    .sum-row-clear:hover { background: rgba(233,69,96,0.2); color: var(--t-pink); }
 
     .summaries-toolbar {
       display: flex;
@@ -1147,7 +1152,7 @@
   <div class="modal-overlay" id="aboutModal">
     <div class="modal" style="width: 640px; max-width: 92%; max-height: 90vh; overflow-y: auto;">
       <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
-        <h2 style="margin: 0;">Settings <span style="font-size: 12px; color: var(--muted); font-weight: normal;">v2.17.2</span></h2>
+        <h2 style="margin: 0;">Settings <span style="font-size: 12px; color: var(--muted); font-weight: normal;">v2.18.0</span></h2>
         <button class="btn btn-ghost btn-small" onclick="checkForUpdatesClick()" style="font-size: 11px; padding: 3px 9px;">Check for updates</button>
         <a class="btn btn-ghost btn-small" href="https://github.com/ImperaBusinessServices/claude-project-dashboard" target="_blank" rel="noopener" style="font-size: 11px; padding: 3px 9px; text-decoration: none;">View on GitHub</a>
       </div>
@@ -1208,17 +1213,21 @@
 
       <div style="font-size: 13px; line-height: 1.8; color: var(--ink2);">
         <p style="margin-bottom: 14px;">A simple app to manage your AI terminal project folders.</p>
-        <h3 style="color: #e94560; font-size: 14px; margin-bottom: 6px;">New in v2.17.2:</h3>
+        <h3 style="color: var(--t-pink); font-size: 14px; margin-bottom: 6px;">New in v2.18.0:</h3>
         <ul style="margin-left: 18px; margin-bottom: 14px;">
-          <li><strong>⚡ Opens much faster.</strong> The app no longer re-reads all of your old Claude chat history every time it starts, which could make it freeze and show "Not Responding". It now remembers what it has already counted and only reads new activity. Your Spend totals are unchanged.</li>
+          <li><strong>⭐ Shortcut icons.</strong> Double-click the <strong>★</strong> on a project and a small icon for it appears next to the sort buttons. Click the icon to launch that project. Double-click the star again to take it off. You can have 3 at once, or change that to anything from 1 to 10 in Settings → <strong>Shortcut icons</strong>.</li>
+          <li><strong>🎨 Five colour themes.</strong> The button at the top switches between Light, Slate, Steel, Dark and Blurple, and the app remembers your pick. It now opens in Light. To get the original navy look back, click the button until it says <strong>Blurple</strong>.</li>
         </ul>
 
-
         <details style="margin-bottom: 14px; background: rgba(var(--fg),0.03); border: 1px solid rgba(var(--fg),0.08); border-radius: 6px; padding: 8px 12px;">
-          <summary style="cursor: pointer; color: #e94560; font-size: 13px; font-weight: 600; user-select: none;">Older updates</summary>
+          <summary style="cursor: pointer; color: var(--t-pink); font-size: 13px; font-weight: 600; user-select: none;">Older updates</summary>
           <div style="margin-top: 10px;">
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.17.2:</h3>
+            <ul style="margin-left: 18px; margin-bottom: 10px;">
+              <li><strong>⚡ Opens much faster.</strong> The app no longer re-reads all of your old Claude chat history every time it starts, which could make it freeze and show "Not Responding". It now remembers what it has already counted and only reads new activity. Your Spend totals are unchanged.</li>
+            </ul>
 
-        <h3 style="color: #e94560; font-size: 14px; margin-bottom: 6px;">New in v2.17.1:</h3>
+        <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.17.1:</h3>
         <ul style="margin-left: 18px; margin-bottom: 14px;">
           <li><strong>🩵 Kimi Code in the Launch menu.</strong> If you have a monthly Kimi membership, switch on <strong>Kimi Code</strong> in Settings and pick it from the <strong>▾</strong> next to Launch on any project. It opens Kimi K3 in a teal tab, signed in with your membership, with no API key and no pay-as-you-go bills.</li>
           <li><strong>📊 A Kimi meter in the header.</strong> Shows how much of your Kimi membership you have used in the current 5 hours and this month, the same numbers as Kimi's own <code>/usage</code>. It is live while Kimi is open and shows the last reading, faded, the rest of the time. Your prepaid Kimi API balance now sits in the same block. The top Claude row is now labelled <strong>Claude</strong>.</li>
@@ -1227,32 +1236,32 @@
           <li><strong>Token counts in Spend.</strong> The Spend totals and tables now show how many tokens went in and out, next to the dollars.</li>
           <li><strong>Fixed: "Custom command…" did nothing.</strong> Picking it from the ▾ menu now opens a box where you type the command.</li>
         </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.17.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.17.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>🖥️ New name: Terminal Project Dashboard.</strong> The app used to be called Claude Project Dashboard. It now launches Claude Code, Codex, OpenCode, local models and Claude on AWS Bedrock, so the name now says what it does for all of them. Nothing else changes: your projects, settings and notes are exactly where they were. The website has moved to <strong>terminal-manager.com</strong> (the old address forwards there).</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.16.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.16.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>⚡ Local AI answers in seconds again, not minutes.</strong> Most models you download think to themselves before answering — they write out a long private train of thought first, and you see nothing on screen while they do it. On a modest computer that turns a two-second reply into a several-minute one, and sometimes the thinking uses up the whole reply so <em>nothing at all</em> comes back. <strong>Launch Local AI</strong> now switches that off, so answers come straight back. If you have a powerful graphics card and want the thinking (it does make hard questions better), there's a new switch for it in <em>Settings → Local AI</em>. On this computer the same question went from <strong>21 seconds and a blank answer</strong> to <strong>under a second and a proper one</strong>.</li>
               <li><strong>🏢 Launch Claude on your company's AWS Bedrock.</strong> If your employer runs Claude through their own AWS account, that's now one of the AIs you can launch. It is the same Claude Code — only the connection changes, so the messages are billed to the company instead of your personal plan, and your personal <strong>Launch Claude</strong> is left exactly as it was. Switch it on under <em>Settings → Which AI runs when you click Launch</em>, then pick it from any project's <strong>▾</strong> menu; that project remembers it. Bedrock projects get an orange Launch button and an orange terminal tab, so work and personal are never confused at a glance. It needs a one-off setup on this computer first (Claude Code, the AWS CLI, and credentials from your AWS admin) — if it isn't ready, the app says so and lists what's missing.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.14.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.14.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>📊 Usage meters for Codex and Kimi.</strong> The Claude usage bars in the header now have company. If you use Codex CLI, a blue-edged meter shows your Codex plan usage — the same numbers as Codex's own <code>/status</code> screen, with the countdown to when the limit resets. And if you've bought prepaid Kimi (Moonshot) credit, a green-edged meter shows how many dollars you have left, with a bar filling up as your top-up gets used. Each meter appears by itself only when that tool is signed in on this computer — if you only use Claude, nothing changes. Hover any meter for the details.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.13.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.13.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>💸 Spend now counts paid AIs other than Claude.</strong> If you run a paid model through OpenCode on your own API key — Kimi, or anything else — that money used to be invisible here, because Spend only ever read Claude's logs. It now also reads the record OpenCode keeps of its own sessions, so those models appear alongside Claude in the chart and in both breakdown tables, listed like <code>kimi-k3 (Moonshot)</code>. The cost comes from OpenCode's own figures rather than a guess, and it's read without changing anything. Free and local models aren't listed — they cost nothing. Your provider's billing page is still the last word on what you actually owe.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.12.2:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.12.2:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>🔒 Launch Local AI now really stays local.</strong> Local AI and OpenCode are the same program underneath, so until now you could start Local AI, type <code>/model</code>, and pick a <em>paid cloud</em> model without realising — quietly spending money on a button that promises free and private. Local AI now runs against its own model list containing <em>only</em> what's downloaded on this computer, so <code>/model</code> has nothing else to offer. <strong>Launch OpenCode is unchanged</strong> and still shows every model you've set up.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.12.1:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.12.1:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>🎨 Colour terminal tabs by AI</strong> — when you launch a non-Claude AI, its terminal tab now opens tinted to match the Launch button (Codex blue, OpenCode green, Local AI amber, custom purple). Claude tabs stay plain black, so a coloured tab always means it's not Claude. On by default; turn it off under <em>Settings → Which AI runs when you click Launch</em>. Windows Terminal only.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.12.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.12.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>Choose which AIs appear in the Launch menu</strong> — Settings now has an on/off switch for each non-Claude AI (Codex CLI, OpenCode, Local AI), with a badge showing whether it's actually installed on this computer. Fresh installs show just Claude until you switch more on.</li>
               <li><strong>🖥️ New: Local AI (Ollama)</strong> — a Launch option that runs AI models <em>on your own computer</em> (free, private, works offline) via OpenCode + Ollama. Its tile colour is amber. The app finds the models you've downloaded in Ollama by itself — just pick one from a dropdown in Settings — and it teaches OpenCode about them too, so they also appear inside OpenCode's <code>/models</code> picker.</li>
@@ -1260,122 +1269,122 @@
               <li><strong>Memory files are set up for every AI</strong> — with project memory switched on, new projects get both CLAUDE.md and AGENTS.md, so you can switch a project between Claude, Codex, OpenCode, or Local AI later and they all understand your brain/ notes.</li>
               <li><strong>Better "not installed" help</strong> — the helper screen now gives the exact install steps for whichever AI is missing (Codex, OpenCode, or Ollama), not just Claude.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.11.1:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.11.1:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>Friendly first-run help</strong> — if Claude Code isn't installed on this computer yet, clicking Launch now shows a clear step-by-step screen (get an account, copy-paste one install line) instead of opening a broken terminal window. Works for the other AIs too.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.11.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.11.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>⭐ Favorites</strong> — every project card now has a star box (above the archive checkbox). Click it to mark a project as a favorite; click again to unstar. Hover either box to see what it does.</li>
               <li><strong>New "★ Favorites" tab</strong> — next to Active in the view toggle, showing just your starred projects. Search works inside it like everywhere else.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.10.3:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.10.3:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>Sort by AI</strong> — a new <strong>AI</strong> button next to the other Sort by buttons groups your projects by whichever AI their Launch button starts: Claude first, then Codex, OpenCode, and your own commands. Click it again to flip the order. Inside each group projects are listed A–Z.</li>
               <li><strong>🧠 Other AIs now understand your notes</strong> — Codex and OpenCode can't read CLAUDE.md, so they had no idea what your <strong>brain/</strong> folder was for, and shortcuts like "where were we?" meant nothing to them. Launching one of them in a project now writes an <strong>AGENTS.md</strong> (the file those tools do read) explaining the whole thing. It never overwrites a file you already have, and only happens if you've got the memory protocol switched on.</li>
               <li><strong>Note:</strong> spend tracking still only counts Claude — Codex sessions won't show up on the chart.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.10.2:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.10.2:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>🤖 Launch a different AI, per project</strong> — the Launch button now has a small <strong>▾</strong> next to it. Click it to start <strong>Codex CLI</strong> (OpenAI), <strong>OpenCode</strong>, or your own command in that project instead of Claude Code. It launches straight away and remembers your pick for that project next time. Clicking the button itself still just launches Claude, exactly as before.</li>
               <li><strong>Colour-coded so you can see it at a glance</strong> — the Launch button takes the colour of whichever AI it starts: Claude pink, Codex blue, OpenCode green, your own command purple.</li>
               <li><strong>Instructions file follows the AI</strong> — for non-Claude AIs the CLAUDE.md button switches to <strong>AGENTS.md</strong> (the shared standard those tools read), and creates it if it's missing.</li>
               <li><strong>Note:</strong> Codex asks you to sign in with a ChatGPT account the first time, and needs ChatGPT Plus to go further. Everything Claude-related — the usage meters, spend tracking, brain/ notes — is unchanged.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.9.1:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.9.1:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>💸 Pick several projects at once</strong> — the Spend section's project filter is now a checkbox dropdown, so you can compare any mix of projects. Clicking rows in the By-project table adds/removes them too (selected rows highlight).</li>
               <li><strong>Whole dollars in the tables</strong> — the By-project and By-model tables now round to the nearest dollar. Cleaner to read.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.9.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.9.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>🟠 Fable on the usage meter</strong> — Anthropic's new Fable model gets its own weekly allowance, so the Week bar now shows an orange tick marking how much of Fable's limit you've used (same numbers as Claude's own usage screen). Hover the meter for the exact percentage. The tray flyout shows it too.</li>
               <li><strong>💸 Spend section is now collapsible</strong> — by default it shows just the totals row (this month, today, last 7 days, all time). Click <strong>▸ Details</strong> to expand the chart, filters, and breakdown tables. It remembers your choice.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.8.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.8.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>💸 New Spend section (top of this page)</strong> — see what your Claude usage would cost at pay-as-you-go API prices: this month, today, last 7 days, and all time, plus a daily chart colored by project and by-project / by-model breakdowns. Hover a bar for that day's split. Filter by time range, project, or model — clicking a table row filters to it, and every number on screen follows your filters.</li>
               <li><strong>It's all local</strong> — the numbers come from Claude Code's own session logs on your computer; nothing is sent anywhere. The app also keeps its own history file, so your totals survive Claude Code's automatic log cleanup (~30 days).</li>
               <li><strong>Light or dark</strong> — the Spend section has its own light/dark toggle, independent of the rest of the app.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.7.1:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.7.1:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>Memory now sets itself up automatically</strong> — the app creates a <strong>brain/</strong> memory folder the first time you open any project (not just ones you make with + New Project), and switches on the instructions that make Claude remember your work across sessions. Zero setup — it just remembers. (Turn it off in Settings if you'd rather.)</li>
               <li><strong>The status report got a big glow-up</strong> — a new <strong>Documents</strong> section auto-lists files you create in a project (decks, PDFs, web pages) as clickable cards you can sort by date or name; a new <strong>Backlog</strong> section for "someday" ideas, kept separate from your to-do list; Up-next items are now <strong>numbered</strong>; each section sits in its own panel; and there's a <strong>light/dark toggle</strong> in the top-right (dark by default).</li>
               <li><strong>Now on Mac, too</strong> — this is a proper Mac app now (Apple-signed, opens with no warnings), right alongside Windows.</li>
               <li><strong>Search respects your filter</strong> — searching under "Active" now only shows active projects (it used to sneak archived ones in); switch to Archived or All to find those.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.5.3:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.5.3:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>"Up next" now sits above "Done so far"</strong> — your to-do list at the top, finished work below.</li>
               <li><strong>Key links show as tidy tiles</strong> — each link is its own little card (bold name + description) instead of a plain list.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.5.2:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.5.2:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>"You are here" tick on the usage bars</strong> — a small pink marker now shows how far through each time window you are. On the Session bar it slides across the 5 hours; on the Week bar, across the 7 days. Halfway through the window sits at the middle, so you can see at a glance how much time is left versus how much you've used. Also shows in the tray popup.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.5.1:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.5.1:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
-              <li><strong>Checklist now has a 4th "approval" step</strong> — click a task to cycle it: <span style="color:#f5b97d;">in progress</span> → <span style="color:#60a5fa;">done, waiting your OK</span> → <span style="color:#4ade80;">approved &amp; closed</span> → clear. Claude can mark things "done, waiting your OK," but only your click gives final approval and closes it.</li>
+              <li><strong>Checklist now has a 4th "approval" step</strong> — click a task to cycle it: <span style="color: var(--t-amber);">in progress</span> → <span style="color: var(--t-blue);">done, waiting your OK</span> → <span style="color: var(--t-green);">approved &amp; closed</span> → clear. Claude can mark things "done, waiting your OK," but only your click gives final approval and closes it.</li>
               <li><strong>Your check-offs now reach Claude</strong> — when you tick or approve items in a report, your changes are saved back into the project's memory while the dashboard is open, so Claude sees what you've done and approved. Two-way, not just one-way.</li>
               <li><strong>Delete a project</strong> — archived projects now have a red 🗑 Delete button. It removes the whole project folder (sent to the Recycle Bin, so it's recoverable) after a clear warning. Only shows on the Archived tab, so you can't do it by accident.</li>
             </ul>
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.4.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.4.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>Claude can tick off your status-report checklist</strong> — the click-to-cycle checklist now lives in the project's memory, so when Claude finishes a task it can mark it and you'll see it after a Refresh.</li>
               <li><strong>New "Key links" box at the top of a report</strong> — for projects building several things at once, Claude keeps a list of links with a one-line description each, pinned to the top. Only shows when there are links.</li>
             </ul>
 
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.3.2:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.3.2:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>No more duplicate tray meters</strong> — with the usage meter on, closing the window keeps the app running in the tray. Opening it again used to start a <em>second</em> copy and add another meter, so it piled up. Now the app only ever runs one copy: launching it again just brings the window back to the front.</li>
             </ul>
 
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.3.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.3.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
-              <li><strong>Claude usage bars in the header</strong> — see how much of your Claude plan you've used (<span style="color:#4ade80;">Session</span> and <span style="color:#4ade80;">Week</span>), same numbers as Claude's own /usage screen. Each bar has a countdown to when that limit resets (like "&#8635; 2h 14m"). Bars turn <span style="color:#f5b97d;">amber past 70%</span> and <span style="color:#e94560;">red past 90%</span>. If you're not signed in to Claude, the bars simply stay hidden. Choose how often they refresh below.</li>
+              <li><strong>Claude usage bars in the header</strong> — see how much of your Claude plan you've used (<span style="color: var(--t-green);">Session</span> and <span style="color: var(--t-green);">Week</span>), same numbers as Claude's own /usage screen. Each bar has a countdown to when that limit resets (like "&#8635; 2h 14m"). Bars turn <span style="color: var(--t-amber);">amber past 70%</span> and <span style="color: var(--t-pink);">red past 90%</span>. If you're not signed in to Claude, the bars simply stay hidden. Choose how often they refresh below.</li>
               <li><strong>Live usage meter in the system tray</strong> — optional. Turn it on below and a little dual gauge sits next to your clock: the outer ring is your Session usage, the filled center is your Week, each going amber then red on its own. Click it for a popup with both bars and reset countdowns. With it on, closing the window keeps the meter running in the background (quit from the tray icon's right-click menu).</li>
               <li><strong>Optional taskbar meter (Zeno)</strong> — if you want an always-on readout docked right in your Windows taskbar, Settings now has a one-click link to a free companion app that does exactly that.</li>
               <li><strong>About is now Settings</strong> — same place, clearer name.</li>
               <li><strong>Removed "Save to Memory"</strong> — the brain/ memory system made it redundant: Claude saves project memory automatically now.</li>
             </ul>
 
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.2.2:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.2.2:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
-              <li><strong>Smarter status reports</strong> — three-way check-off items: click once for <span style="color:#f5b97d;">in progress</span>, again for <span style="color:#4ade80;">done</span>, a third time to clear. Each section gets its own progress bar, and existing installs upgrade their report template automatically.</li>
+              <li><strong>Smarter status reports</strong> — three-way check-off items: click once for <span style="color: var(--t-amber);">in progress</span>, again for <span style="color: var(--t-green);">done</span>, a third time to clear. Each section gets its own progress bar, and existing installs upgrade their report template automatically.</li>
             </ul>
 
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.2.1:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.2.1:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>"View on GitHub" link</strong> — quick way to see the source, file an issue, or browse past releases. Sits next to "Check for updates" up top.</li>
             </ul>
 
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.2.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.2.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>One-click auto-update</strong> — click "Check for updates" → if there's a new version, hit "Download &amp; Install" and the app downloads, installs, and relaunches itself on the new version. No email, no manual download.</li>
               <li><strong>Full changelog when you update</strong> — if you're a few versions behind, the popup shows what changed in <em>every</em> version between yours and the latest.</li>
-              <li><strong>Open source on GitHub</strong> — code lives at <a href="https://github.com/ImperaBusinessServices/claude-project-dashboard" target="_blank" rel="noopener" style="color:#e94560;">github.com/ImperaBusinessServices/claude-project-dashboard</a>.</li>
+              <li><strong>Open source on GitHub</strong> — code lives at <a href="https://github.com/ImperaBusinessServices/claude-project-dashboard" target="_blank" rel="noopener" style="color: var(--t-pink);">github.com/ImperaBusinessServices/claude-project-dashboard</a>.</li>
             </ul>
 
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.1.x (May 2026):</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.1.x (May 2026):</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>Check for updates button</strong> (v2.1.0) — initial version polled a hosted version file. Replaced by the full auto-install flow in v2.2.0.</li>
               <li><strong>Smarter right-click menu</strong> (v2.1.0) — right-click the <span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:rgba(179,136,255,0.2);color:var(--accent2);border:1px solid rgba(179,136,255,0.4);font-size:9px;font-weight:700;vertical-align:middle;">i</span> badge for summary options; the <strong>📊 Status</strong> button for status options; elsewhere on a card for everything.</li>
             </ul>
 
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v2.0.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v2.0.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>📊 Status button on every project tile</strong> — click it to open a pretty status report for the project. The report shows the objective, what's been done so far, what's next (with checkboxes you can tick off), and a notepad area for free-form notes. Reports are built from the project's <code style="color:var(--accent2);">brain/</code> folder, so they stay in sync with what Claude knows about the project.</li>
               <li><strong>Right-click the Status button</strong> for more options: Refresh (rebuild from latest brain/ files) and Delete.</li>
               <li><strong>Customize the look</strong> using the "Edit Status Report Template" button below — power users can tweak the HTML template that controls how reports are rendered.</li>
             </ul>
 
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v1.4.0:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v1.4.0:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>Auto-create a <code style="color:var(--accent2);">brain/</code> folder for new projects</strong> — when you click <strong>+ New Project</strong>, the app now sets up a small <strong>brain/</strong> folder inside it. That's where Claude keeps notes about what you're working on, so when you come back later you can just say <em>"where were we?"</em> and Claude picks up where you left off. Toggle this on/off below.</li>
             </ul>
 
-            <h3 style="color: #e94560; font-size: 13px; margin: 8px 0 6px;">v1.3.6:</h3>
+            <h3 style="color: var(--t-pink); font-size: 13px; margin: 8px 0 6px;">v1.3.6:</h3>
             <ul style="margin-left: 18px; margin-bottom: 10px;">
               <li><strong>Search</strong> — type in the search box at the top to find projects by name OR by what's in their summary. E.g. typing <em>eighteeneightdallas.com</em> jumps to the project whose summary mentions that domain. Press <strong>Enter</strong> if there's only one match — it'll launch Claude Code in that project. <kbd style="background:var(--field);border:1px solid #444;border-radius:3px;padding:1px 5px;font-size:11px;">Ctrl+F</kbd> or <kbd style="background:var(--field);border:1px solid #444;border-radius:3px;padding:1px 5px;font-size:11px;">/</kbd> focuses the box. Search ignores Active/Archived view so you find everything.</li>
               <li><strong>Project summaries</strong> — Each tile shows a <span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(179,136,255,0.2);color:var(--accent2);border:1px solid rgba(179,136,255,0.4);font-size:10px;font-weight:700;">i</span> badge once a summary exists — hover it to read.</li>
@@ -1384,21 +1393,21 @@
           </div>
         </details>
 
-        <h3 style="color: #e94560; font-size: 14px; margin-bottom: 6px;">Buttons on each project card:</h3>
+        <h3 style="color: var(--t-pink); font-size: 14px; margin-bottom: 6px;">Buttons on each project card:</h3>
         <ul style="margin-left: 18px; margin-bottom: 14px;">
           <li><strong>Launch Claude</strong> — Opens a terminal in that project folder and starts Claude Code automatically.</li>
           <li><strong>CLAUDE.md</strong> — Opens (or creates) the CLAUDE.md file for that specific project. This is where you put instructions that only apply to this project, like what tech it uses or specific rules for Claude to follow.</li>
           <li><strong>Folder icon</strong> — Opens the project folder in File Explorer.</li>
         </ul>
 
-        <h3 style="color: #e94560; font-size: 14px; margin-bottom: 6px;">Top bar buttons:</h3>
+        <h3 style="color: var(--t-pink); font-size: 14px; margin-bottom: 6px;">Top bar buttons:</h3>
         <ul style="margin-left: 18px; margin-bottom: 14px;">
           <li><strong>Change Folder</strong> — Pick a different root folder where your projects live.</li>
           <li><strong>Global CLAUDE.md</strong> — Opens the main CLAUDE.md that applies to ALL your projects. This is where you put your personal preferences — how you want Claude to talk to you, general rules, etc.</li>
           <li><strong>+ New Project</strong> — Creates a new project folder with a CLAUDE.md ready to go.</li>
         </ul>
 
-        <h3 style="color: #e94560; font-size: 14px; margin-bottom: 6px;">What's the difference?</h3>
+        <h3 style="color: var(--t-pink); font-size: 14px; margin-bottom: 6px;">What's the difference?</h3>
         <p><strong>Global CLAUDE.md</strong> = Your general house rules (applies everywhere).<br>
         <strong>Project CLAUDE.md</strong> = Rules for one specific project (only applies there).</p>
       </div>
@@ -1448,7 +1457,7 @@
             <div id="bedrockCmdWrap" style="display:none; margin: 4px 0 4px 16px;">
               <input id="bedrockCmdInput" type="text" onchange="changeBedrockCommand(this.value)" placeholder="e.g. claude-bedrock" style="width: 100%; box-sizing: border-box; background: var(--field); color: var(--ink-strong); border: 1px solid rgba(var(--fg),0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none;">
               <div id="bedrockHint" style="font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5;"></div>
-              <div style="font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5;">🏢 <strong style="color:#ff9900;">Company account.</strong> This runs the same Claude Code, connected to your employer's AWS Bedrock, so messages are billed to them and not to your personal plan. It needs a one-off setup on this computer first, which creates a command to start it — type that command’s name above. Your IT or AWS admin has the setup steps. Your personal <strong>Launch&nbsp;Claude</strong> is untouched.</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5;">🏢 <strong style="color: var(--t-orange);">Company account.</strong> This runs the same Claude Code, connected to your employer's AWS Bedrock, so messages are billed to them and not to your personal plan. It needs a one-off setup on this computer first, which creates a command to start it — type that command’s name above. Your IT or AWS admin has the setup steps. Your personal <strong>Launch&nbsp;Claude</strong> is untouched.</div>
             </div>
             <div class="ai-toggle-row">
               <span class="ai-dot ai-dot-codex"></span>
@@ -1498,10 +1507,10 @@
               <select id="localAiModelSel" onchange="changeLocalAiModel(this.value)" style="width: 100%; box-sizing: border-box; background: var(--field); color: var(--ink-strong); border: 1px solid rgba(var(--fg),0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none; cursor: pointer;"></select>
               <input id="localAiCmdInput" type="text" onchange="changeLocalAiCommand(this.value)" placeholder="e.g. opencode -m ollama/qwen3.5:9b" style="display:none; margin-top: 6px; width: 100%; box-sizing: border-box; background: var(--field); color: var(--ink-strong); border: 1px solid rgba(var(--fg),0.2); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none;">
               <div id="localAiHint" style="font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5;"></div>
-              <div style="font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5;">🔒 <strong style="color:#d97706;">Stays local.</strong> Launch&nbsp;Local&nbsp;AI runs with only the models on this computer, so <code>/model</code> can't switch to a paid cloud one by accident. Launch&nbsp;OpenCode still offers everything.</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5;">🔒 <strong style="color: var(--t-amber);">Stays local.</strong> Launch&nbsp;Local&nbsp;AI runs with only the models on this computer, so <code>/model</code> can't switch to a paid cloud one by accident. Launch&nbsp;OpenCode still offers everything.</div>
               <div style="margin-top: 10px; border-top: 1px solid rgba(var(--fg),0.08); padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                 <div style="flex: 1;">
-                  <strong style="color: #d97706; font-size: 12px;">Let local models think before answering</strong>
+                  <strong style="color: var(--t-amber); font-size: 12px;">Let local models think before answering</strong>
                   <div style="font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.5;">Most local models write out a long private train of thought first. On a powerful graphics card that&rsquo;s worth having — answers to hard questions get better. On a modest computer it can turn a 2-second reply into a <strong>7-minute</strong> one, with nothing on screen while you wait. Off unless you know your machine can afford it.</div>
                 </div>
                 <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; flex-shrink: 0;">
@@ -1516,7 +1525,7 @@
           <div style="margin-top: 12px; border-top: 1px solid rgba(var(--fg),0.08); padding-top: 10px; display: flex; align-items: center; justify-content: space-between;">
             <div style="flex: 1; padding-right: 14px;">
               <strong style="color: var(--accent2); font-size: 13px;">Colour terminal tabs by AI</strong>
-              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px; line-height: 1.5;">Tints each terminal tab to match its Launch button — <span style="color:#ff9900;">Bedrock orange</span>, <span style="color:#2f6fe4;">Codex blue</span>, <span style="color:#16a34a;">OpenCode green</span>, <span style="color:#d97706;">Local AI amber</span>, <span style="color:#8b6bd1;">custom purple</span>. Your personal Claude tabs stay plain black, so a <em>coloured</em> tab always means it isn't running on your own plan. <span style="color:var(--muted);">Windows Terminal only.</span></div>
+              <div style="font-size: 11px; color: var(--muted2); margin-top: 2px; line-height: 1.5;">Tints each terminal tab to match its Launch button — <span style="color: var(--t-orange);">Bedrock orange</span>, <span style="color: var(--t-blue);">Codex blue</span>, <span style="color: var(--t-green);">OpenCode green</span>, <span style="color: var(--t-amber);">Local AI amber</span>, <span style="color: var(--t-purple);">custom purple</span>. Your personal Claude tabs stay plain black, so a <em>coloured</em> tab always means it isn't running on your own plan. <span style="color:var(--muted);">Windows Terminal only.</span></div>
             </div>
             <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; flex-shrink: 0;">
               <input type="checkbox" id="tabColorToggle" onchange="toggleTabColor(this.checked)" style="opacity:0; width:0; height:0;">
@@ -1681,7 +1690,7 @@
         </div>
 
       <div style="margin-top: 10px; padding: 10px 12px; background: rgba(233,69,96,0.1); border-radius: 6px; font-size: 12px; color: var(--muted2); line-height: 1.6;">
-          <strong style="color: #e94560;">Note:</strong> The app only knows about terminals it launched. If you opened a terminal separately, it won't know about that one. Tracking resets when you close the app. But for normal use it prevents duplicates.
+          <strong style="color: var(--t-pink);">Note:</strong> The app only knows about terminals it launched. If you opened a terminal separately, it won't know about that one. Tracking resets when you close the app. But for normal use it prevents duplicates.
         </div>
 
       <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(var(--fg),0.1); display: flex; align-items: center; justify-content: space-between;">
@@ -1703,7 +1712,7 @@
     <div class="modal" style="width: 540px;">
       <h2>Shortcuts</h2>
       <div style="font-size: 13px; line-height: 1.8; color: var(--ink2);">
-        <h3 style="color: #e94560; font-size: 13px; margin-bottom: 6px;">Inside the Dashboard</h3>
+        <h3 style="color: var(--t-pink); font-size: 13px; margin-bottom: 6px;">Inside the Dashboard</h3>
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
           <tr style="border-bottom: 1px solid rgba(var(--fg),0.08);">
             <td style="padding: 8px 12px; font-family: 'Consolas', 'Courier New', monospace; color: var(--accent2); white-space: nowrap; font-size: 13px;">Ctrl+F &nbsp;or&nbsp; /</td>
@@ -1722,7 +1731,7 @@
           </tr>
         </table>
 
-        <h3 style="color: #e94560; font-size: 13px; margin-bottom: 6px;">Inside a Claude Code session</h3>
+        <h3 style="color: var(--t-pink); font-size: 13px; margin-bottom: 6px;">Inside a Claude Code session</h3>
         <p style="margin-bottom: 10px; color: var(--muted2); font-size: 12px;">Handy shortcuts you can use inside a Claude Code terminal session.</p>
         <table style="width: 100%; border-collapse: collapse;">
           <tr style="border-bottom: 1px solid rgba(var(--fg),0.08);">
@@ -2121,7 +2130,7 @@
           <h2 style="color: var(--accent2); margin-bottom: 12px;">Welcome to Terminal Project Dashboard</h2>
           <p style="color: var(--muted2); font-size: 14px; max-width: 420px; margin: 0 auto 24px; line-height: 1.6;">
             To get started, choose the folder where your Claude Code projects live.
-            Each subfolder with a <strong style="color: #e94560;">CLAUDE.md</strong> file will show up as a project.
+            Each subfolder with a <strong style="color: var(--t-pink);">CLAUDE.md</strong> file will show up as a project.
           </p>
           <button class="btn btn-primary" onclick="changeFolder()" style="font-size: 14px; padding: 10px 24px;">
             Choose Project Folder
@@ -2225,7 +2234,7 @@
           <code id="setupInstallCmd" style="flex:1; background:rgba(var(--fg),0.06); border:1px solid rgba(var(--fg),0.12); border-radius:6px; padding:8px 10px; font-size:12px; user-select:all;">${c}</code>
           <button class="btn btn-secondary btn-small" onclick="copyInstallCmd(this)">Copy</button>
         </div>`;
-      const restartNote = `When it finishes, <strong style="color:#e94560;">restart this dashboard</strong> and click Launch again.`;
+      const restartNote = `When it finishes, <strong style="color: var(--t-pink);">restart this dashboard</strong> and click Launch again.`;
       const nodeNote = `You'll need <strong>Node.js</strong> first if it isn't installed — free from <strong>nodejs.org</strong>.`;
       let title, body;
       if (isClaude) {
@@ -2237,7 +2246,7 @@
           <li><strong>Install Claude Code</strong> — open ${shellName}, paste this line, and press Enter:${codeRow(installCmd)}
           </li>
         </ol>
-        When it says it's finished, click <strong style="color:#e94560;">I've installed it — try again</strong> below. The first time Claude opens, it asks you to sign in with your Claude account.`;
+        When it says it's finished, click <strong style="color: var(--t-pink);">I've installed it — try again</strong> below. The first time Claude opens, it asks you to sign in with your Claude account.`;
       } else if (res.missingCmd === 'ollama') {
         title = 'One more step — install Ollama';
         body = `
@@ -2402,7 +2411,7 @@
           intermediates.forEach((r, i) => {
             const sep = i > 0 ? 'border-top:1px solid rgba(var(--fg),0.08); margin-top:10px; padding-top:10px;' : '';
             const date = r.releasedAt ? ` <span style="font-size:11px; color:var(--muted);">(${escapeHtml(r.releasedAt)})</span>` : '';
-            deltaHtml += `<div style="${sep}"><div style="color:#e94560; font-weight:600; font-size:13px; margin-bottom:4px;">v${escapeHtml(r.version)}${date}</div>`;
+            deltaHtml += `<div style="${sep}"><div style="color: var(--t-pink); font-weight:600; font-size:13px; margin-bottom:4px;">v${escapeHtml(r.version)}${date}</div>`;
             deltaHtml += r.notes ? `<div style="white-space:pre-wrap; color:var(--ink2);">${escapeHtml(r.notes)}</div>` : '<div style="color:var(--muted); font-style:italic;">(no notes)</div>';
             deltaHtml += '</div>';
           });
